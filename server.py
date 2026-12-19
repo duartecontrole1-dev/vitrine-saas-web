@@ -217,6 +217,13 @@ CREATE_SITE_INSTRUCTION = (
     "Manter o padrão Vitrine: mobile-first 360-430, hero curto e cardápio/catálogo na primeira tela, páginas próprias que substituem a tela (inicial, produto/montar, sacola, checkout, sobre, painel) com voltar, cards 2 por linha alinhados, sacola com quantidade/remover/subtotal só de preço confirmado, checkout visual com Pix/cartão/dinheiro e aviso demonstrativo/pagamentos online na versão final antes do botão WhatsApp, painel demonstrativo aberto sem login nem dado real. Nunca letra/inicial no lugar de foto: foto real da loja ou ilustrativa com selo visível Foto ilustrativa, ou estado vazio elegante. Nunca preço/produto inventado: sem confirmação, Consultar valor fora do total. Banner Modelo demonstrativo visível. QA botão por botão em viewport mobile e prints mobile para o Kaleb aprovar antes de compartilhar. "
     "Se travar ou faltar dado real, devolva status error dizendo o que faltou; nunca fingir que criou nem inventar dado. "
     "Contrato de retorno: {project_id, preview_url somente https://*.base44.app, html}. QA automático lê o DOM sem comentários: cada preço visível precisa estar em elemento com data-price-confirmed='true' e fonte no texto, ou usar Consultar valor; cada imagem/background precisa selo adjacente 'Foto ilustrativa' ou 'Foto real da loja'; thumb/avatar/initial nunca com letra sozinha; páginas escolhidas no payload precisam existir como seção/rota com voltar, e sacola/checkout/painel só são exigidos se escolhidos.")
+CREATE_SITE_NO_REFERENCE_INSTRUCTION = (
+    "Criar SEM referência escolhida: não esperar, não pesquisar e não usar site de referência. "
+    "Direção de arte própria para o nicho da loja, a partir dos dados reais e da identidade real dela: nome, logo/cores reais quando houver, produtos/serviços reais, preços reais publicados ou 'Consultar valor', fotos da própria loja, WhatsApp/endereço/horário/Instagram conferidos. "
+    "Nada de template genérico nem copiar layout/texto/foto/preço/telefone/marca de outra loja. Se faltar dado real, usar estado vazio elegante ou 'Consultar valor' e avisar no retorno; nunca inventar produto, preço, depoimento, avaliação, horário ou contato. "
+    "Manter o padrão Vitrine: mobile-first 360-430, hero curto e cardápio/catálogo na primeira tela, páginas próprias que substituem a tela (inicial, produto/montar, sacola, checkout, sobre, painel) com voltar, cards 2 por linha alinhados, sacola com quantidade/remover/subtotal só de preço confirmado, checkout visual com Pix/cartão/dinheiro e aviso demonstrativo/pagamentos online na versão final antes do botão WhatsApp, painel demonstrativo aberto sem login nem dado real. Nunca letra/inicial no lugar de foto: foto real da loja ou ilustrativa com selo visível Foto ilustrativa, ou estado vazio elegante. Banner Modelo demonstrativo visível. QA botão por botão em viewport mobile e prints mobile para o Kaleb aprovar antes de compartilhar. "
+    "Se travar ou faltar dado real essencial, devolva status error dizendo o que faltou; nunca fingir que criou. "
+    "Contrato de retorno: {project_id, preview_url somente https://*.base44.app, html}. QA automático lê o DOM sem comentários: cada preço visível precisa estar em elemento com data-price-confirmed='true' e fonte no texto, ou usar Consultar valor; cada imagem/background precisa selo adjacente 'Foto ilustrativa' ou 'Foto real da loja'; thumb/avatar/initial nunca com letra sozinha; páginas escolhidas no payload precisam existir como seção/rota com voltar, e sacola/checkout/painel só são exigidos se escolhidos.")
 ALLOWED_STYLES = {"moderno","clean","luxuoso","colorido","minimalista"}
 ALLOWED_PAGES = ["inicial","catálogo","produto","sacola","checkout","sobre","painel"]
 
@@ -353,6 +360,81 @@ def valid_date(v):
     except Exception: return False
 def clean_text(v):
     return "" if v is None else str(v).strip()[:2000]
+
+def queue_create_site(c, lead_id, reference, data):
+    """Enfileira criação com referência escolhida ou direto, sem referência.
+
+    Retorna (http_code, objeto). Sem referência também cancela busca de
+    referências ativa da loja: tocar em criar direto nunca espera esse agente.
+    """
+    lead = c.execute("SELECT * FROM leads WHERE id=?", (lead_id,)).fetchone()
+    if not lead: return 404, {"error":"Loja não encontrada."}
+    if lead["status"] in ("fechada","perdida"):
+        return 409, {"error":"Loja fechada/perdida; não criar demo."}
+    style = str(data.get("style","moderno"))
+    if style not in ALLOWED_STYLES:
+        return 400, {"error":"Estilo inválido. Toque em um estilo da lista."}
+    pages = data.get("pages") or ["inicial","catálogo","sacola","checkout","painel"]
+    if not isinstance(pages,list) or not pages or any(pg not in ALLOWED_PAGES for pg in pages):
+        return 400, {"error":"Escolha pelo menos uma página válida para o demo."}
+    pages = list(dict.fromkeys(pages))
+    try:
+        price = float(data.get("price_monthly") or 89.9)
+        if math.isnan(price) or math.isinf(price): raise ValueError("preço inválido")
+        price = max(0.0,min(1000.0,price))
+    except Exception:
+        return 400, {"error":"Preço mensal inválido."}
+    active_project = c.execute(
+        "SELECT * FROM projects WHERE lead_id=? AND status='criando' ORDER BY id DESC LIMIT 1",
+        (lead_id,)).fetchone()
+    if active_project:
+        active_job = None
+        for jr in c.execute(
+                "SELECT id,payload FROM jobs WHERE type='create_site' AND lead_id=? AND status IN ('pending','processing') ORDER BY id DESC",
+                (lead_id,)).fetchall():
+            try: jp = json.loads(jr["payload"] or "{}")
+            except Exception: jp = {}
+            if safe_int(jp.get("project_id"),-1) == active_project["id"]:
+                active_job = jr; break
+        return 200, {"ok":True,"project_id":active_project["id"],
+                     "job_id":active_job["id"] if active_job else None,"deduplicated":True}
+    ready = c.execute(
+        "SELECT id FROM projects WHERE lead_id=? AND status='pronto' ORDER BY id DESC LIMIT 1",
+        (lead_id,)).fetchone()
+    if ready and data.get("confirm_recreate") is not True:
+        return 409, {"error":"Já existe demo pronto. Confirme para criar outro e gastar nova criação.",
+                     "needs_confirm_recreate":True}
+    previous_status = lead["status"] if lead["status"] != "criando_site" else "respondeu"
+    reference_id = reference["id"] if reference else None
+    cur = c.execute(
+        "INSERT INTO projects(lead_id,reference_id,created_at,updated_at) VALUES(?,?,?,?)",
+        (lead_id,reference_id,now(),now()))
+    instruction = (CREATE_SITE_INSTRUCTION if reference else CREATE_SITE_NO_REFERENCE_INSTRUCTION)
+    payload = {
+        "project_id":cur.lastrowid,"lead_id":lead_id,"lead":public_lead(lead),
+        "reference":dict(reference) if reference else None,
+        "reference_mode":"chosen" if reference else "none",
+        "style":style,"color":str(data.get("color","cor da logo"))[:80],
+        "price_monthly":price,"domain_first_month":data.get("domain_first_month") is True,
+        "previous_status":previous_status,"pages":pages,
+        "skill":"~/workspace/custom-skills/referencia-design-extractor/SKILL.md" if reference else "",
+        "instruction":instruction+" Preço mensal é interno: não mostrar no modelo demonstrativo nem na primeira mensagem, só depois do interesse. Garantia, só na negociação: conserto de erro ou site fora do ar grátis. Não prometer venda, lucro ou cliente."}
+    job = c.execute(
+        "INSERT INTO jobs(type,lead_id,payload,priority,stage,progress,created_at,updated_at) VALUES('create_site',?,?,50,'na_fila',8,?,?)",
+        (lead_id,json.dumps(payload,ensure_ascii=False),now(),now()))
+    if not reference:
+        # Criar direto dispensa a etapa: busca de referências ativa não segura
+        # a criação nem volta depois para confundir a ficha.
+        c.execute(
+            "UPDATE jobs SET status='error',stage='substituida',progress=100,error='Referência dispensada: criação direta sem referência.',updated_at=? WHERE type='find_references' AND lead_id=? AND status IN ('pending','processing')",
+            (now(),lead_id))
+    c.execute("UPDATE leads SET status='criando_site',updated_at=? WHERE id=?",(now(),lead_id))
+    history = (f"Referência escolhida: {reference['title']} (estilo {style}; páginas: {', '.join(pages)}). Criação do site na fila."
+               if reference else
+               f"Criação direta sem referência (estilo {style}; páginas: {', '.join(pages)}). Direção de arte própria do nicho, com dados reais da loja.")
+    c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(lead_id,history,now()))
+    return 200, {"ok":True,"project_id":cur.lastrowid,"job_id":job.lastrowid,
+                 "reference_mode":payload["reference_mode"]}
 
 _fails={}; _fails_lock=threading.Lock()
 class H(BaseHTTPRequestHandler):
@@ -601,7 +683,7 @@ class H(BaseHTTPRequestHandler):
                 if typ in {"enrich_lead","find_references","create_site"} and not lead_id:
                     return self.send_json({"error":"Escolha uma loja para este pedido."},400)
                 if typ=="create_site":
-                    return self.send_json({"error":"Criação de demo só escolhendo uma referência na ficha da loja."},400)
+                    return self.send_json({"error":"Criação de demo só pela ficha da loja: escolha uma referência ou toque em Criar sem referência."},400)
                 if typ=="enrich_lead":
                     payload={**payload,"instruction":"Levantar só dado com fonte. Devolver source e campos conferidos; campo inválido/vazio não apaga dado existente; WhatsApp/@ de outra loja é bloqueado."}
                 if typ=="lead_search":
@@ -651,42 +733,15 @@ class H(BaseHTTPRequestHandler):
                 unlock_stale_jobs(c)
                 rid=safe_int(p.split("/")[3],-1); ref=c.execute("SELECT * FROM refs WHERE id=?",(rid,)).fetchone()
                 if not ref: return self.send_json({"error":"Referência não encontrada."},404)
-                lead_ref=c.execute("SELECT status FROM leads WHERE id=?",(ref["lead_id"],)).fetchone()
-                if lead_ref and lead_ref[0] in ("fechada","perdida"):
-                    return self.send_json({"error":"Loja fechada/perdida; não criar demo."},409)
                 if not valid_reference(dict(ref),ref["niche"]):
-                    return self.send_json({"error":"Referência incompleta (nome, link https e motivo são obrigatórios). Busque referências de novo."},422)
-                style=str(data.get("style","moderno"))
-                if style not in ALLOWED_STYLES: return self.send_json({"error":"Estilo inválido. Toque em um estilo da lista."},400)
-                pages=data.get("pages") or ["inicial","catálogo","sacola","checkout","painel"]
-                if not isinstance(pages,list) or not pages or any(pg not in ALLOWED_PAGES for pg in pages):
-                    return self.send_json({"error":"Escolha pelo menos uma página válida para o demo."},400)
-                pages=list(dict.fromkeys(pages))
-                active_project=c.execute("SELECT * FROM projects WHERE lead_id=? AND status='criando' ORDER BY id DESC LIMIT 1",(ref["lead_id"],)).fetchone()
-                if active_project:
-                    active_job=None
-                    for jr in c.execute("SELECT id,payload FROM jobs WHERE type='create_site' AND lead_id=? AND status IN ('pending','processing') ORDER BY id DESC",(ref["lead_id"],)).fetchall():
-                        try: jp=json.loads(jr["payload"] or "{}")
-                        except Exception: jp={}
-                        if safe_int(jp.get("project_id"),-1)==active_project["id"]: active_job=jr; break
-                    return self.send_json({"ok":True,"project_id":active_project["id"],"job_id":active_job["id"] if active_job else None,"deduplicated":True})
-                ready=c.execute("SELECT id FROM projects WHERE lead_id=? AND status='pronto' ORDER BY id DESC LIMIT 1",(ref["lead_id"],)).fetchone()
-                if ready and data.get("confirm_recreate") is not True:
-                    return self.send_json({"error":"Já existe demo pronto. Confirme para criar outro e gastar nova criação.","needs_confirm_recreate":True},409)
-                lead_row=c.execute("SELECT status FROM leads WHERE id=?",(ref["lead_id"],)).fetchone()
-                previous_status=lead_row[0] if lead_row and lead_row[0]!="criando_site" else "respondeu"
-                cur=c.execute("INSERT INTO projects(lead_id,reference_id,created_at,updated_at) VALUES(?,?,?,?)",(ref["lead_id"],rid,now(),now()))
-                try:
-                    price=float(data.get("price_monthly") or 89.9)
-                    if math.isnan(price) or math.isinf(price): raise ValueError("preço inválido")
-                    price=max(0.0,min(1000.0,price))
-                except Exception: return self.send_json({"error":"Preço mensal inválido."},400)
-                payload={"project_id":cur.lastrowid,"lead_id":ref["lead_id"],"reference":dict(ref),"style":style,"color":str(data.get("color","cor da logo")),"price_monthly":price,"domain_first_month":data.get("domain_first_month") is True,"previous_status":previous_status,"pages":pages,
-                    "skill":"~/workspace/custom-skills/referencia-design-extractor/SKILL.md","instruction":CREATE_SITE_INSTRUCTION+" Preço mensal é interno: não mostrar no modelo demonstrativo nem na primeira mensagem, só depois do interesse. Garantia, só na negociação: conserto de erro ou site fora do ar grátis. Não prometer venda, lucro ou cliente."}
-                job=c.execute("INSERT INTO jobs(type,lead_id,payload,priority,stage,progress,created_at,updated_at) VALUES('create_site',?,?,50,'na_fila',8,?,?)",(ref["lead_id"],json.dumps(payload,ensure_ascii=False),now(),now()))
-                c.execute("UPDATE leads SET status='criando_site',updated_at=? WHERE id=?",(now(),ref["lead_id"]))
-                c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(ref["lead_id"],f"Referência escolhida: {ref['title']} (estilo {style}; páginas: {', '.join(pages)}). Criação do site na fila.",now()))
-                return self.send_json({"ok":True,"project_id":cur.lastrowid,"job_id":job.lastrowid})
+                    return self.send_json({"error":"Referência incompleta (nome, link https e motivo são obrigatórios). Busque referências de novo ou crie sem referência."},422)
+                code,obj=queue_create_site(c,ref["lead_id"],ref,data)
+                return self.send_json(obj,code)
+            if p.startswith("/api/leads/") and p.endswith("/create-without-reference"):
+                unlock_stale_jobs(c)
+                lid=safe_int(p.split("/")[3],-1)
+                code,obj=queue_create_site(c,lid,None,data)
+                return self.send_json(obj,code)
             if p.startswith("/api/projects/") and p.endswith("/preview"):
                 # Plano B rotulado: só Base44, e colar NÃO aprova compartilhar com a loja.
                 pid=safe_int(p.split("/")[3],-1); url=safe_https_url(data.get("preview_url",""))
