@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vitrine SaaS</title>
+<title>Vitrine SaaS</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23101014%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23f5c518%27%3EV%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f1ea;--ink:#101014;--muted:#6b6b72;--card:rgba(255,255,255,.82);--line:rgba(16,16,20,.09);--yellow:#f5c518;--blue:#2563eb;--red:#dc2626;--green:#16a34a;--radius:24px;--shadow:0 18px 50px rgba(16,16,20,.10)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:-30vmax;z-index:-2;background:radial-gradient(circle at 18% 12%,rgba(245,197,24,.42),transparent 34%),radial-gradient(circle at 88% 8%,rgba(37,99,235,.28),transparent 32%),radial-gradient(circle at 72% 92%,rgba(220,38,38,.18),transparent 34%),linear-gradient(145deg,#fbf8f1,#efe9dc);animation:drift 18s ease-in-out infinite alternate}
 body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.34;background-image:linear-gradient(rgba(16,16,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,20,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
 @keyframes drift{to{transform:translate3d(4vmax,2vmax,0) rotate(4deg) scale(1.04)}}
@@ -13,7 +13,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.34;background-i
 @keyframes pulseDot{50%{transform:scale(1.55);opacity:.45}}
 @keyframes barber{to{background-position:28px 0}}
 header{position:sticky;top:0;z-index:20;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:rgba(244,241,234,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.logo{display:flex;gap:10px;align-items:center;font-weight:950;letter-spacing:-.03em}.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#101014;color:var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:20px}.logo small{display:block;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.03em}.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#101014;color:var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:20px}.logo small{display:block;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
 main{max-width:1180px;margin:auto;padding:16px 14px 104px}.hidden{display:none!important}
 .hero{position:relative;overflow:hidden;border-radius:32px;padding:24px;background:linear-gradient(145deg,rgba(16,16,20,.96),rgba(28,28,36,.94));color:white;box-shadow:var(--shadow);animation:rise .55s both}
 .hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-110px;top:-150px;background:radial-gradient(circle,var(--yellow),transparent 68%);opacity:.75;filter:blur(4px)}
@@ -22,159 +22,284 @@ main{max-width:1180px;margin:auto;padding:16px 14px 104px}.hidden{display:none!i
 h1{font-size:clamp(34px,9vw,64px);line-height:.94;letter-spacing:-.055em;margin:16px 0 10px;max-width:720px}h1 em{font-style:normal;color:var(--yellow)}h2{font-size:24px;letter-spacing:-.035em;margin:0}h3{letter-spacing:-.025em}.muted{color:var(--muted)}.hero .muted{color:rgba(255,255,255,.72)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{padding:14px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.stat b{display:block;font-size:26px}.stat span{font-size:12px;color:rgba(255,255,255,.68);font-weight:800}
 .tabs{position:sticky;top:63px;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;margin:14px 0;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(16,16,20,.08)}
-.tabs button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:11px 6px;font-weight:950;cursor:pointer;transition:.25s}.tabs button.active{background:#101014;color:white;box-shadow:0 8px 20px rgba(0,0,0,.18);transform:translateY(-1px)}
+.tabs button{min-height:48px;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:11px 6px;font-weight:800;cursor:pointer;transition:.25s}.tabs button.active{background:#101014;color:white;box-shadow:0 8px 20px rgba(0,0,0,.18);transform:translateY(-1px)}
 .panel,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 36px rgba(16,16,20,.07);backdrop-filter:blur(16px)}
 .panel{animation:rise .45s both}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.card{transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .5s both}.card:active{transform:scale(.985)}@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(16,16,20,.18)}}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fff1b8;color:#5c4700;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.04em}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.green{background:#dcfce7;color:#166534}.pill.red{background:#fee2e2;color:#991b1b}
-button,.btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:13px 17px;background:#101014;color:white;font-weight:950;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s;box-shadow:0 10px 24px rgba(16,16,20,.16)}button:active,.btn:active{transform:scale(.97)}button.secondary,.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}button.whats{background:linear-gradient(135deg,#22c55e,#15803d)}button.gold{background:linear-gradient(135deg,#ffe066,var(--yellow));color:#171200}button:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fff1b8;color:#5c4700;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.green{background:#dcfce7;color:#166534}.pill.red{background:#fee2e2;color:#991b1b}
+button,.btn{min-height:48px;position:relative;overflow:hidden;border:0;border-radius:999px;padding:13px 17px;background:#101014;color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s;box-shadow:0 10px 24px rgba(16,16,20,.16)}button:active,.btn:active{transform:scale(.97)}button.secondary,.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}button.whats{background:linear-gradient(135deg,#22c55e,#15803d)}button.gold{background:linear-gradient(135deg,#ffe066,var(--yellow));color:#171200}button:disabled{opacity:.45;cursor:not-allowed}
 .big{width:100%;padding:17px;font-size:16px}.big:after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.8s infinite}
 .sectionHead{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:22px 2px 12px}.sectionHead p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .choiceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choiceGrid.wide{grid-template-columns:repeat(2,1fr)}
-.choice{min-height:76px;padding:12px;border-radius:20px;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center}.choice svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.choice b{font-size:13px;line-height:1.15;overflow-wrap:anywhere}.choice span{font-size:11px;color:var(--muted);font-weight:750}.choice.selected{background:#101014;color:white;border-color:#101014;box-shadow:0 14px 30px rgba(16,16,20,.22);animation:pop .28s}.choice.selected span{color:rgba(255,255,255,.66)}
-.chips{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:10px 14px}.chip.selected{background:var(--yellow);border-color:var(--yellow);color:#171200;animation:pop .25s}
+.choice{min-height:76px;padding:12px;border-radius:20px;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center}.choice svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.choice b{text-transform:capitalize;font-size:13px;line-height:1.15;overflow-wrap:anywhere}.choice span{font-size:11px;color:var(--muted);font-weight:750}.choice.selected{background:#101014;color:white;border-color:#101014;box-shadow:0 14px 30px rgba(16,16,20,.22);animation:pop .28s}.choice.selected span{color:rgba(255,255,255,.66)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{min-height:48px;flex:0 0 auto;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:10px 14px}.chip.selected{background:var(--yellow);border-color:var(--yellow);color:#171200;animation:pop .25s}.chip.selected::before{content:'✓';font-weight:800}.choice.selected::after{content:'✓';position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#171200;display:grid;place-items:center;font-size:14px;font-weight:800}.swatch{width:18px;height:18px;border-radius:50%;border:2px solid rgba(16,16,20,.18);flex:0 0 auto}.priceNow{font-size:18px}.stepper{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}.stepper>*{width:100%}
 .summary{margin:16px 0;padding:15px;border-radius:20px;background:#101014;color:white;display:flex;justify-content:space-between;gap:12px;align-items:center}.summary small{color:rgba(255,255,255,.65);font-weight:800}.summary b{display:block;margin-top:3px}
 .progress{height:10px;border-radius:999px;background:rgba(16,16,20,.09);overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--yellow),#f59e0b);transition:width .7s cubic-bezier(.2,.8,.2,1)}.progress.live i{background:repeating-linear-gradient(45deg,var(--blue) 0 14px,#60a5fa 14px 28px);background-size:28px 28px;animation:barber .8s linear infinite}
 .warn{padding:13px 14px;border-radius:18px;background:#fff7d6;border:1px solid #f2d24b;font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.small{font-size:13px}.meta{line-height:1.65;color:#3f3f46}.meta b{color:var(--ink)}
-input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:white;font:inherit;margin:6px 0 10px}label{font-size:12px;font-weight:950;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}details{margin-top:14px}summary{cursor:pointer;font-weight:950;padding:10px 0}
-.refCard{border:1px solid var(--line);border-radius:22px;padding:16px;background:linear-gradient(145deg,white,#faf7ef);margin:10px 0;transition:.25s}.refCard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:white;font:inherit;margin:6px 0 10px}label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}details{margin-top:14px}summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:48px;display:flex;align-items:center}
+.refCard{border:1px solid var(--line);border-radius:22px;padding:16px;background:linear-gradient(145deg,white,#faf7ef);margin:10px 0;transition:.25s}.refCard{cursor:pointer}.refCard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.refCard a{word-break:break-all}
 .toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,90px);background:#101014;color:white;padding:13px 18px;border-radius:999px;font-weight:900;box-shadow:var(--shadow);transition:.35s cubic-bezier(.2,.9,.2,1);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
-.loginWrap{min-height:calc(100vh - 120px);display:grid;place-items:center}.loginCard{width:min(440px,100%);animation:rise .5s both}.avatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#ff8a00);font-weight:950;font-size:22px;margin-bottom:14px}
+.loginWrap{min-height:calc(100vh - 120px);display:grid;place-items:center}.loginCard{width:min(440px,100%);animation:rise .5s both}.avatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#ff8a00);font-weight:800;font-size:22px;margin-bottom:14px}
 .bottomHint{position:fixed;left:14px;right:14px;bottom:14px;z-index:12;display:none;padding:8px;border-radius:999px;background:rgba(16,16,20,.88);color:white;text-align:center;font-size:12px;font-weight:900;backdrop-filter:blur(14px)}
 @media(max-width:640px){main{padding:12px 10px 92px}.hero{padding:20px;border-radius:28px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:21px}.tabs{top:61px}.tabs button{font-size:12px;padding:10px 3px}.choiceGrid{grid-template-columns:repeat(3,1fr)}.choice{min-height:72px;padding:10px}.choice b{font-size:12px}.grid{grid-template-columns:1fr}.row>*{flex-basis:100%}.bottomHint{display:none}header{padding:10px 12px}}
 @media(min-width:900px){.choiceGrid{grid-template-columns:repeat(6,1fr)}.choiceGrid.wide{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* auditoria-6 visual/motion: hero compacto, sem brilho azul, sem shine/drift infinitos, pill sem quebra, safe-area, sticky sem sobreposicao */
+body:before{animation:none;background:radial-gradient(circle at 18% 12%,rgba(245,197,24,.40),transparent 34%),radial-gradient(circle at 88% 92%,rgba(255,138,0,.16),transparent 34%),linear-gradient(145deg,#fbf8f1,#efe9dc)}
+.hero:after{background:radial-gradient(ellipse,rgba(245,197,24,.32),transparent 68%)}
+.big{padding:14px;font-size:15px}.big:after{display:none}
+.card{animation:none}
+.pill{white-space:nowrap;flex:0 0 auto}
+.sectionHead{align-items:flex-start}.sectionHead>div{min-width:0}
+.stat span{display:block;line-height:1.3}
+.tabs{top:calc(73px + env(safe-area-inset-top))}
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+.meta,.card p,.summary b,.refCard p{overflow-wrap:anywhere}
+.chips{mask-image:linear-gradient(90deg,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent)}
+#detail,.tabPage{scroll-margin-top:calc(148px + env(safe-area-inset-top))}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media(max-width:640px){header{padding-top:calc(10px + env(safe-area-inset-top))}.tabs{top:calc(69px + env(safe-area-inset-top))}main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.hero{padding:18px}h1{font-size:31px;line-height:1.02;margin:12px 0 8px}.hero .muted{font-size:14px;margin:0}.stats{margin-top:14px}.stat{padding:10px}}
+header{background:rgba(244,241,234,.9)}.tabs{background:rgba(255,255,255,.94)}
+@media(max-width:640px){.panel{padding:16px}.choice{padding:9px}.choice b{font-size:11.5px;letter-spacing:-.02em;overflow-wrap:normal}.choice span{font-size:10.5px}}
 </style></head><body>
-<header><div class="logo"><div class="mark">V</div><div>Vitrine SaaS<small>CRM + agentes</small></div></div><button class="secondary" onclick="logout()">Sair</button></header>
+<header><div class="logo"><div class="mark">V</div><div>Vitrine SaaS<small>CRM + agentes</small></div></div><button id="logoutBtn" class="secondary hidden" onclick="logout()">Sair</button></header>
 <main>
-<section id="login" class="loginWrap hidden"><div class="panel loginCard"><div class="avatar">V</div><span class="pill">Área do dono</span><h1 style="font-size:42px">Entrar na Vitrine</h1><p class="muted">Toque, escolha e deixe o agente trabalhar.</p><label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button class="big gold" onclick="login()">Entrar agora</button><p id="loginErr" class="muted small"></p></div></section>
+<section id="login" class="loginWrap hidden"><div class="panel loginCard"><div class="avatar">V</div><span class="pill">Área do dono</span><h1 style="font-size:42px">Entrar na Vitrine</h1><p class="muted">Área interna da Vitrine Digital.</p><label for="password">Senha</label><form onsubmit="event.preventDefault();login()"><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button class="big gold" type="submit">Entrar agora</button></form><p id="loginErr" class="muted small"></p></div></section>
 
 <section id="app" class="hidden">
-<div class="hero"><span class="eyebrow"><i class="dot"></i> Fluxo automático ativo</span><h1>Escolha. Toque.<br><em>Agente cria.</em></h1><p class="muted">Sem escrever nicho, cidade ou filtro. Você só clica e acompanha o progresso.</p>
-<div class="stats"><div class="stat"><b id="statLeads">0</b><span>lojas no CRM</span></div><div class="stat"><b id="statJobs">0</b><span>agentes na fila</span></div><div class="stat"><b id="statDemos">0</b><span>demos prontos</span></div></div></div>
+<div class="hero"><span class="eyebrow"><i class="dot"></i> CRM e fila de agentes</span><h1>Escolha. Toque.<br><em>Pedido na fila.</em></h1><p class="muted">Sem escrever nicho, cidade ou filtro. Toque nas opções e acompanhe a fila aqui.</p>
+<div class="stats"><div class="stat"><b id="statLeads">0</b><span>lojas no CRM</span></div><div class="stat"><b id="statJobs">0</b><span>pedidos na fila</span></div><div class="stat"><b id="statDemos">0</b><span>demos prontos</span></div></div></div>
 
 <nav class="tabs" aria-label="Áreas"><button data-tab="crm" class="active" onclick="tab('crm',this)">CRM</button><button data-tab="leads" onclick="tab('leads',this)">Buscar</button><button data-tab="jobs" onclick="tab('jobs',this)">Agentes</button><button data-tab="new" onclick="tab('new',this)">Automático</button></nav>
 
 <section id="tab-crm" class="tabPage">
- <div class="sectionHead"><div><h2>Suas lojas</h2><p>Filtre tocando. Abra a ficha e o resto anda sozinho.</p></div><span class="pill blue" id="crmCount"></span></div>
+ <div class="sectionHead"><div><h2>Suas lojas</h2><p>Filtre tocando. Abra a ficha para ver contato, demo e próximo toque.</p></div><span class="pill blue" id="crmCount"></span></div>
  <div class="chips" id="statusFilters"></div><div id="leadsGrid" class="grid"></div>
 </section>
 
 <section id="tab-leads" class="tabPage hidden">
- <div class="sectionHead"><div><h2>Buscar clientes</h2><p>Só tocar nas opções. Nada para escrever.</p></div><span class="pill">1 toque</span></div>
+ <div class="sectionHead"><div><h2>Buscar lojas</h2><p>Toque nas opções. Não precisa escrever.</p></div><span class="pill">por toque</span></div>
  <div class="panel">
   <h3>1. Qual nicho?</h3><div class="choiceGrid" id="nicheGrid"></div>
   <h3 style="margin-top:22px">2. Onde?</h3><div class="chips" id="cityChips"></div>
   <div class="chips" id="radiusChips"></div>
   <h3 style="margin-top:14px">3. Que tipo de loja?</h3><div class="choiceGrid wide" id="filterGrid"></div>
   <h3 style="margin-top:22px">4. Quantas?</h3><div class="chips" id="qtyChips"></div>
-  <div class="summary"><div><small>Busca pronta</small><b id="searchSummary"></b></div><span class="pill">Automático</span></div>
-  <button class="big gold" onclick="searchLeads()">Buscar leads agora</button>
-  <p class="muted small">O agente procura, confere fonte e devolve as lojas no CRM. Telefone sempre pede conferência antes do envio.</p>
+  <div class="summary"><div><small>Busca pronta</small><b id="searchSummary"></b></div><span class="pill" id="autoStatus">Busca sozinha ao escolher</span></div>
+  <button class="big gold" id="searchBtn" onclick="searchLeads()">Buscar agora</button>
+  <p class="muted small">Resultado salvo aparece na hora. Busca nova entra na fila e atualiza aqui quando o worker devolver. Confira o telefone antes de enviar.</p>
+  <div id="searchStatus" aria-live="polite"></div><div id="instantResults"></div>
  </div>
 </section>
 
 <section id="tab-jobs" class="tabPage hidden">
- <div class="sectionHead"><div><h2>Agentes trabalhando</h2><p>Progresso visual, sem fingir que terminou.</p></div><span class="pill blue">Ao vivo</span></div>
+ <div class="sectionHead"><div><h2>Fila de agentes</h2><p>Status da fila, sem fingir que terminou.</p></div><span class="pill blue">atualiza aqui</span></div>
  <div id="jobsGrid" class="grid"></div>
 </section>
 
 <section id="tab-new" class="tabPage hidden">
- <div class="sectionHead"><div><h2>Modo automático</h2><p>Escolha um atalho e o agente começa.</p></div></div>
+ <div class="sectionHead"><div><h2>Modo automático</h2><p>Escolha um atalho e a busca entra na fila.</p></div></div>
  <div class="grid">
-  <article class="card"><span class="pill">Atalho</span><h3>Leads quentes perto de mim</h3><p class="muted">Moda, pizzaria e beleza em Maranguape/Maracanaú, sem site ou catálogo fraco.</p><button class="big" onclick="presetSearch('moda feminina','Maranguape/CE')">Começar agora</button></article>
-  <article class="card"><span class="pill blue">Atalho</span><h3>Pizzarias para demo</h3><p class="muted">Busca pizzarias e já usa Bom Trigo como referência de estilo.</p><button class="big" onclick="presetSearch('pizzaria','Maracanaú/CE')">Buscar pizzarias</button></article>
-  <article class="card"><span class="pill green">Atalho</span><h3>Beleza e bronze</h3><p class="muted">Salões, bronze e barbearias que vivem de agendamento no WhatsApp.</p><button class="big" onclick="presetSearch('salão/beleza','Fortaleza/CE')">Buscar beleza</button></article>
+  <article class="card"><span class="pill">Atalho</span><h3>Moda feminina em Maranguape</h3><p class="muted">Lojas de moda feminina sem site. Confira o contato antes de abordar.</p><button class="big" onclick="presetSearch('moda feminina','Maranguape/CE')">Começar agora</button></article>
+  <article class="card"><span class="pill blue">Atalho</span><h3>Pizzarias para demo</h3><p class="muted">Busca pizzarias em Maracanaú. Na ficha, Bom Trigo entra como referência de estilo.</p><button class="big" onclick="presetSearch('pizzaria','Maracanaú/CE')">Buscar pizzarias</button></article>
+  <article class="card"><span class="pill green">Atalho</span><h3>Salão e beleza em Fortaleza</h3><p class="muted">Salões e beleza que atendem com agendamento pelo WhatsApp.</p><button class="big" onclick="presetSearch('salão/beleza','Fortaleza/CE')">Buscar beleza</button></article>
  </div>
- <details class="panel" style="margin-top:14px"><summary>Adicionar loja manualmente, só se precisar</summary>
- <label>Nome</label><input id="newName" placeholder="Nome da loja"><label>Instagram</label><input id="newIg" placeholder="@loja"><label>WhatsApp com DDD</label><input id="newWa" placeholder="5585...">
+ <div class="panel" style="margin-top:14px"><h3>Backup e limites do plano grátis</h3><p class="muted small">No Render free o serviço dorme sem uso e o banco em /tmp pode apagar em redeploy ou reinício. Exporte o backup com frequência e guarde o arquivo em lugar seguro: ele tem os contatos das lojas. A restauração é manual, não automática.</p><a class="btn secondary" href="/api/export" download>Exportar backup (JSON)</a></div>
+ <details class="panel" style="margin-top:14px"><summary>Plano B: adicionar loja escrevendo, só se precisar</summary><p class="muted small">Fora do fluxo principal. Normal é buscar tocando nas opções; aqui só se a loja não aparecer.</p>
+ <label for="newName">Nome</label><input id="newName" placeholder="Nome da loja"><label for="newIg">Instagram</label><input id="newIg" placeholder="@loja"><label for="newWa">WhatsApp com DDD</label><input id="newWa" placeholder="5585...">
  <p class="muted small">Nicho e cidade usam as opções tocadas na aba Buscar.</p><button class="big secondary" onclick="addLead()">Salvar no CRM</button></details>
 </section>
 
 <section id="detail"></section>
 </section></main>
-<div class="bottomHint">Toque nas opções · agente faz o resto</div><div id="toast" class="toast" role="status"></div>
+<div class="bottomHint">Toque nas opções · acompanhe a fila</div><div id="toast" class="toast" role="status"></div>
 <script>
 let S={leads:[],jobs:[],refs:[],projects:[],history:[]};
-let pick={niche:'pizzaria',city:'Maranguape/CE',radius:'20 km',filter:'sem_site',filterLabel:'Sem site',qty:10,status:'todas',style:'moderno',pages:new Set(['inicial','catálogo','sacola','checkout','painel'])};
-let openLeadId=null, autoRefTried=new Set();
+let pick={niche:'pizzaria',city:'Maranguape/CE',radius:'20 km',filter:'sem_site',filterLabel:'Sem site',qty:10,status:'todas',style:'moderno',color:'cor da logo',price:89.9,domain:false,pages:new Set(['inicial','catálogo','sacola','checkout','painel'])};
+let autoSearchTimer=null, openLeadId=null, autoRefTried=new Set(), pollTimer=null, pollSince=0, knownJobStatus={}, searchStartedAt=0, elapsedTimer=null, instantLeads=[], instantSource='';
+let pollBusy=false, workerLastSeen=0, currentSearchId=null, currentSearchKey='', instantAt=0, searchNote='';
+const safeUrl=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:''}catch(e){return ''}};
 const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const ICONS={pizza:'M12 3a9 9 0 1 0 9 9M12 3v9l6-6M8 10h.01M15 15h.01M10 16h.01',burger:'M4 10a8 6 0 0 1 16 0H4Zm0 5h16M5 19h14',cup:'M6 4h12l-2 16H8L6 4Zm3 5h7',shirt:'M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 0 1-8 0Z',shoe:'M3 17c5 0 7-1 9-4l2 2c2 1 4 1 7 1v3H3v-2Z',sofa:'M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5Z',paw:'M7 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM12 12c3 0 6 3 6 6H6c0-3 3-6 6-6Z',scissors:'M6 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm2-1 12-7M8 13l12 7',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2',gym:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',cross:'M12 4v16M4 12h16',bolt:'M13 2 4 14h6l-1 8 9-12h-6l1-8Z',bike:'M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 14l4-7h4l3 7M9 7h6',phone:'M7 3h10v18H7zM11 18h2',pill:'M10 4a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7l7-7Zm-3 3 7 7',flower:'M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',baby:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 11h.01M15 11h.01M9 15c1 1 5 1 6 0',cake:'M4 21h16M5 21v-6h14v6M5 15c2 2 4-2 7 0s5-2 7 0M12 11V7M12 4h.01',store:'M4 10v10h16V10M3 6l2-3h14l2 3c0 3-3 4-5 2-1 2-4 2-5 0-2 2-5 1-6-2Z'};
-const NICHES=[['pizzaria','Pizza + delivery','pizza'],['hamburgueria','Burger + combo','burger'],['açaí','Açaí + montar','cup'],['moda feminina','Catálogo fashion','shirt'],['moda masculina','Look + tamanho','shirt'],['calçados','Vitrine de pares','shoe'],['móveis','Catálogo da casa','sofa'],['pet shop','Banho + ração','paw'],['barbearia','Agendamento','scissors'],['salão/beleza','Serviços + agenda','spark'],['bronze','Agenda + pacotes','sun'],['academia','Planos + matrícula','gym'],['clínica/odonto','Consulta + agenda','cross'],['tatuagem','Portfólio + orçamento','bolt'],['motos','Estoque + troca','bike'],['iPhones/celulares','Estoque premium','phone'],['suplementos','Combo + entrega','pill'],['floricultura','Buquê + entrega','flower'],['bebê/enxoval','Enxoval completo','baby'],['confeitaria','Bolo sob encomenda','cake'],['restaurante','Cardápio completo','store']];
+const NICHES=[['pizzaria','Pizza + delivery','pizza'],['hamburgueria','Burger + combo','burger'],['açaí','Açaí + montar','cup'],['moda feminina','Catálogo de peças','shirt'],['moda masculina','Look + tamanho','shirt'],['calçados','Modelos e tamanhos','shoe'],['móveis','Catálogo da casa','sofa'],['pet shop','Banho + ração','paw'],['barbearia','Agendamento','scissors'],['salão/beleza','Serviços + agenda','spark'],['bronze','Agenda + pacotes','sun'],['academia','Planos + matrícula','gym'],['clínica/odonto','Consulta + agenda','cross'],['tatuagem','Portfólio + orçamento','bolt'],['motos','Estoque + troca','bike'],['iPhones/celulares','Modelos e preços','phone'],['suplementos','Combo + entrega','pill'],['floricultura','Buquê + entrega','flower'],['bebê/enxoval','Enxoval do bebê','baby'],['confeitaria','Bolo sob encomenda','cake'],['restaurante','Cardápio da casa','store']];
 const CITIES=['Maranguape/CE','Maracanaú/CE','Fortaleza/CE','Pacatuba/CE','Caucaia/CE','Horizonte/CE','Aquiraz/CE','Eusébio/CE','Brasil todo'];
 const FILTERS=[['sem_site','Sem site','Só Instagram/WhatsApp'],['site_fraco','Site fraco','Precisa melhorar'],['sem_catalogo','Sem catálogo','Produto solto no feed'],['so_instagram','Só Instagram','Sem página própria'],['precisa_whatsapp','Precisa WhatsApp','Pedido organizado']];
-async function api(path,opt={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.status);return d}
+async function api(path,opt={}){const{timeoutMs=45000,...rest}=opt;const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeoutMs);try{const r=await fetch(path,{headers:{'Content-Type':'application/json'},signal:ctl.signal,...rest});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.status);return d}catch(e){if(e.name==='AbortError')throw new Error('servidor demorou demais para responder');throw e}finally{clearTimeout(timer)}}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
-async function boot(){const me=await api('/api/me');$('login').classList.toggle('hidden',me.authenticated);$('app').classList.toggle('hidden',!me.authenticated);if(me.authenticated){buildPickers();load()}}
+async function boot(){try{const me=await api('/api/me');$('logoutBtn').classList.toggle('hidden',!me.authenticated);$('login').classList.toggle('hidden',me.authenticated);$('app').classList.toggle('hidden',!me.authenticated);if(me.authenticated){buildPickers();await load()}}catch(e){$('login').classList.remove('hidden');$('loginErr').innerHTML='Não consegui falar com o servidor. <button class="secondary" onclick="boot()">Tentar de novo</button>'}}
 async function login(){try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('password').value})});boot()}catch(e){$('loginErr').textContent=e.message}}
-async function logout(){await api('/api/logout',{method:'POST',body:'{}'});boot()}
-function tab(name,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabPage').forEach(x=>x.classList.add('hidden'));const page=$('tab-'+name);page.classList.remove('hidden');page.style.animation='none';requestAnimationFrame(()=>page.style.animation='rise .4s both');window.scrollTo({top:0,behavior:'smooth'})}
+async function logout(){await api('/api/logout',{method:'POST',body:'{}'});Object.keys(localStorage).filter(k=>k.startsWith('leadCache|')).forEach(k=>localStorage.removeItem(k));$('password').value='';$('detail').innerHTML='';instantLeads=[];S={leads:[],jobs:[],refs:[],projects:[],history:[]};boot()}
+function closeDetail(){openLeadId=null;$('detail').innerHTML=''} function tab(name,btn){closeDetail();document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabPage').forEach(x=>x.classList.add('hidden'));const page=$('tab-'+name);page.classList.remove('hidden');page.style.animation='none';requestAnimationFrame(()=>page.style.animation='rise .4s both');window.scrollTo({top:Math.max(0,document.querySelector('.tabs').offsetTop-148),behavior:'smooth'})}
 function goTab(name){tab(name,document.querySelector(`[data-tab="${name}"]`))}
-async function load(){S=await api('/api/state');render();if(openLeadId)detail(openLeadId,false)}
-function statusLabel(s){return {nova:'Nova',abordada:'Abordada',demo_pronto:'Demo pronto',demo_enviado:'Demo enviado',criando_site:'Criando site',respondeu:'Respondeu',fechada:'Fechada',perdida:'Perdida'}[s]||s}
+async function load(){$('leadsGrid').innerHTML='<div class="card">Carregando suas lojas…</div>';try{S=await api('/api/state')}catch(e){$('leadsGrid').innerHTML='<div class="card">Não consegui carregar. <button class="secondary" onclick="load()">Tentar de novo</button></div>';toast('Erro de rede ao carregar');return}pollSince=S.server_time||Math.floor(Date.now()/1000);workerLastSeen=S.worker_last_seen||0;S.jobs.forEach(j=>knownJobStatus[j.id]=j.status);render();if(openLeadId)detail(openLeadId,false);schedulePoll()}
+function hasActiveJobs(){return S.jobs.some(j=>['pending','processing'].includes(j.status))}
+function schedulePoll(){clearTimeout(pollTimer);if($('app').classList.contains('hidden'))return;pollTimer=setTimeout(pollFast,hasActiveJobs()?900:15000)}
+async function pollFast(){
+ if(pollBusy)return;
+ if(document.hidden){schedulePoll();return}
+ pollBusy=true;
+ try{
+  const d=await api('/api/poll?since='+pollSince,{timeoutMs:10000});pollSince=d.server_time||pollSince;
+  if(d.worker_last_seen)workerLastSeen=d.worker_last_seen;
+  let finished=false;
+  d.jobs.forEach(j=>{if(knownJobStatus[j.id]&&knownJobStatus[j.id]!==j.status&&['done','error'].includes(j.status)&&j.stage!=='substituida'){finished=true;toast(j.status==='done'?'Trabalho concluído. Confira no CRM.':'Um agente não concluiu. Abra a ficha e tente de novo.')}knownJobStatus[j.id]=j.status});
+  const byId=new Map(S.jobs.map(j=>[j.id,j]));d.jobs.forEach(j=>byId.set(j.id,{...(byId.get(j.id)||{}),...j}));S.jobs=[...byId.values()].sort((a,b)=>b.id-a.id);
+  const fresh=d.fresh_leads||[];
+  if(fresh.length){const leadById=new Map(S.leads.map(l=>[l.id,l]));fresh.forEach(l=>leadById.set(l.id,{...(leadById.get(l.id)||{}),...l}));S.leads=[...leadById.values()];
+   if(currentSearchId&&Date.now()/1000-searchStartedAt<600){const seen=new Map(instantLeads.map(l=>[l.id,l]));fresh.forEach(l=>seen.set(l.id,l));instantLeads=[...seen.values()];instantSource='chegando agora';instantAt=Math.floor(Date.now()/1000);saveLocalCache();renderInstant()}}
+  const sig=JSON.stringify(d.jobs.map(j=>[j.id,j.status,j.stage,j.progress,j.updated_at]))+'|'+fresh.map(l=>l.id+':'+l.updated_at).join(',');
+  if(sig!==pollFast._sig){pollFast._sig=sig;render()}else updateSearchStatus();
+  if(finished)await load();else schedulePoll();
+ }catch(e){pollTimer=setTimeout(pollFast,2500)}
+ finally{pollBusy=false}
+}
+function elapsedText(ts,end){const sec=Math.max(0,Math.floor((end||Date.now()/1000)-(ts||Date.now()/1000)));return sec<60?sec+'s':Math.floor(sec/60)+'min '+(sec%60)+'s'}
+function stageLabel(j){return {na_fila:'Na fila',buscando:'Buscando lojas',coletando:'Coletando lojas',conferindo_contato:'Conferindo contato',validando:'Validando dados',salvando:'Salvando no CRM',pronto:'Pronto',erro:'Erro',substituida:'Substituída'}[j.stage]||(j.stage?String(j.stage).replace(/_/g,' '):j.status==='pending'?'Na fila':j.status==='processing'?'Trabalhando':j.status==='done'?'Pronto':'Erro')}
+function ageText(ts){if(!ts)return '';const sec=Math.max(0,Math.floor(Date.now()/1000-ts));return sec<90?'agora há pouco':sec<3600?'há '+Math.floor(sec/60)+'min':sec<86400?'há '+Math.floor(sec/3600)+'h':'há '+Math.floor(sec/86400)+'d'}
+function workerStale(){return !workerLastSeen||Date.now()/1000-workerLastSeen>180}
+function workerText(){return workerLastSeen?'último sinal do agente '+ageText(workerLastSeen):'agente ainda não deu sinal nesta fila'}
+function saveLocalCache(at){if(!currentSearchKey)return;try{localStorage.setItem(currentSearchKey,JSON.stringify({at:at||Math.floor(Date.now()/1000),leads:instantLeads.map(l=>({id:l.id,name:l.name,niche:l.niche,city:l.city,instagram:l.instagram,status:l.status}))}))}catch(e){}}
+function updateSearchStatus(){
+ const box=$('searchStatus');if(!box)return;
+ const j=S.jobs.find(x=>x.id===currentSearchId);
+ if(!j){box.innerHTML=searchNote?`<div class="warn" style="margin-top:12px">${esc(searchNote)}</div>`:'';return}
+ const active=['pending','processing'].includes(j.status);
+ const waited=active&&Date.now()/1000-(j.created_at||0)>45;
+ const msg=j.status==='done'?'Busca concluída. Resultado no CRM e aqui embaixo.':j.status==='error'?'Busca não concluiu: '+(j.error||'tente de novo'):searchNote||(j.status==='pending'?(workerStale()?'Na fila, mas o agente ainda não pegou ('+workerText()+'). Pode usar o CRM; quando ele ligar, a busca anda sozinha.':'Na fila prioritária — o agente pega em seguida.'):(waited?'Continua em segundo plano. Pode usar o CRM; eu aviso aqui quando chegar.':'Agente trabalhando. Resultado parcial aparece aqui embaixo.'));
+ box.innerHTML=`<div class="summary"><div><small>${esc(stageLabel(j))} · ${elapsedText(j.created_at)} · ${esc(workerText())}</small><b>${esc(msg)}</b></div><span class="pill ${j.status==='done'?'green':j.status==='error'?'red':'blue'}">${j.progress||8}%</span></div><div class="progress ${active?'live':''}"><i style="width:${j.progress||8}%"></i></div>`;
+}
+function renderInstant(){
+ const box=$('instantResults');if(!box)return;
+ box.innerHTML=instantLeads.length?`<div class="summary"><div><small>${esc(instantSource||'resultado salvo')}${instantAt?' · '+esc(ageText(instantAt)):''} · confira o WhatsApp antes de enviar</small><b>${instantLeads.length} ${instantLeads.length===1?'loja':'lojas'} na tela</b></div><span class="pill green">na hora</span></div><div class="grid">${instantLeads.map(l=>`<article class="card"><span class="pill green">${esc(statusLabel(l.status||'nova'))}</span><h3>${esc(l.name)}</h3><p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}<br>${l.whatsapp?'WhatsApp a conferir: '+esc(l.whatsapp):'WhatsApp: conferir na ficha'}<br><small>Fonte: ${esc(l.source||'salvo neste aparelho')}</small></p><button class="big" onclick="goTab('crm');detail(${l.id})">Abrir ficha</button></article>`).join('')}</div>`:'';
+}
+function statusLabel(s){return {nova:'Nova',abordada:'Abordada',aprovada_para_abordar:'Aprovada p/ abordar',demo_pronto:'Demo pronto',demo_enviado:'Demo enviado',criando_site:'Criando site',respondeu:'Respondeu',fechada:'Fechada',perdida:'Perdida'}[s]||s}
 function buildPickers(){
- $('nicheGrid').innerHTML=NICHES.map(([n,sub,i])=>`<button class="choice ${pick.niche===n?'selected':''}" onclick="choose('niche','${n}')">${icon(ICONS[i])}<b>${n}</b><span>${sub}</span></button>`).join('');
- $('cityChips').innerHTML=CITIES.map(c=>`<button class="chip ${pick.city===c?'selected':''}" onclick="choose('city','${c}')">${c}</button>`).join('');
- $('radiusChips').innerHTML=['5 km','10 km','20 km','40 km'].map(r=>`<button class="chip ${pick.radius===r?'selected':''}" onclick="choose('radius','${r}')">Raio ${r}</button>`).join('');
- $('filterGrid').innerHTML=FILTERS.map(([v,l,sub])=>`<button class="choice ${pick.filter===v?'selected':''}" onclick="chooseFilter('${v}','${l}')"><b>${l}</b><span>${sub}</span></button>`).join('');
- $('qtyChips').innerHTML=[5,10,20].map(q=>`<button class="chip ${pick.qty===q?'selected':''}" onclick="choose('qty',${q})">${q} leads</button>`).join('');
+ $('nicheGrid').innerHTML=NICHES.map(([n,sub,i])=>`<button aria-pressed="${pick.niche===n}" class="choice ${pick.niche===n?'selected':''}" onclick="choose('niche','${n}')">${icon(ICONS[i])}<b>${n}</b><span>${sub}</span></button>`).join('');
+ $('cityChips').innerHTML=CITIES.map(c=>`<button aria-pressed="${pick.city===c}" class="chip ${pick.city===c?'selected':''}" onclick="choose('city','${c}')">${c}</button>`).join('');
+ $('radiusChips').innerHTML=['5 km','10 km','20 km','40 km'].map(r=>`<button aria-pressed="${pick.radius===r}" class="chip ${pick.radius===r?'selected':''}" onclick="choose('radius','${r}')">Raio ${r}</button>`).join('');
+ $('filterGrid').innerHTML=FILTERS.map(([v,l,sub])=>`<button aria-pressed="${pick.filter===v}" class="choice ${pick.filter===v?'selected':''}" onclick="chooseFilter('${v}','${l}')"><b>${l}</b><span>${sub}</span></button>`).join('');
+ $('qtyChips').innerHTML=[5,10,20].map(q=>`<button aria-pressed="${pick.qty===q}" class="chip ${pick.qty===q?'selected':''}" onclick="choose('qty',${q})">${q} lojas</button>`).join('');
  $('searchSummary').textContent=`${pick.qty} ${pick.niche} · ${pick.city} · ${pick.radius} · ${pick.filterLabel}`;
 }
-function choose(k,v){pick[k]=v;buildPickers()}
-function chooseFilter(v,l){pick.filter=v;pick.filterLabel=l;buildPickers()}
+function scheduleAutoSearch(){clearTimeout(autoSearchTimer);const el=$('autoStatus');if(el)el.textContent='Buscando sozinho…';autoSearchTimer=setTimeout(()=>searchLeads(true),700)}
+function choose(k,v){pick[k]=v;buildPickers();scheduleAutoSearch()}
+function chooseFilter(v,l){pick.filter=v;pick.filterLabel=l;buildPickers();scheduleAutoSearch()}
 function render(){
  $('statLeads').textContent=S.leads.length;$('statJobs').textContent=S.jobs.filter(j=>['pending','processing'].includes(j.status)).length;$('statDemos').textContent=S.projects.filter(p=>p.preview_url||p.has_html).length;
- const statuses=['todas','nova','abordada','demo_pronto','demo_enviado','criando_site','respondeu','fechada'];
- $('statusFilters').innerHTML=statuses.map(s=>`<button class="chip ${pick.status===s?'selected':''}" onclick="pick.status='${s}';render()">${s==='todas'?'Todas':statusLabel(s)}</button>`).join('');
+ const statuses=['todas','nova','abordada','aprovada_para_abordar','demo_pronto','demo_enviado','criando_site','respondeu','fechada','perdida'];
+ $('statusFilters').innerHTML=statuses.map(s=>`<button aria-pressed="${pick.status===s}" class="chip ${pick.status===s?'selected':''}" onclick="pick.status='${s}';render()">${s==='todas'?'Todas':statusLabel(s)}</button>`).join('');
  const leads=S.leads.filter(l=>pick.status==='todas'||l.status===pick.status);
  $('crmCount').textContent=leads.length+' lojas';
- $('leadsGrid').innerHTML=leads.length?leads.map((l,i)=>`<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${l.status==='demo_pronto'?'green':l.status==='criando_site'?'blue':''}">${esc(statusLabel(l.status))}</span><h3>${esc(l.name)}</h3><p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}</p><p class="small">${esc(l.notes||'')}</p><p class="small"><b>Próximo toque:</b> ${esc(l.next_touch||'a definir tocando')}</p><button class="big" onclick="detail(${l.id})">Abrir e automatizar</button></article>`).join(''):'<div class="card">Nenhuma loja neste filtro. Toque em Buscar e deixe o agente trazer.</div>';
- const jobName={lead_search:'Buscar leads',enrich_lead:'Levantar dados da loja',find_references:'Pesquisar referências',create_site:'Criar site do zero'};
- const pct={pending:22,processing:68,done:100,error:100};
- $('jobsGrid').innerHTML=S.jobs.length?S.jobs.map((j,i)=>`<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${j.status==='done'?'green':j.status==='error'?'red':'blue'}">${j.status==='pending'?'Na fila':j.status==='processing'?'Trabalhando':j.status==='done'?'Pronto':'Erro'}</span><h3>${esc(jobName[j.type]||j.type)}</h3><div class="progress ${['pending','processing'].includes(j.status)?'live':''}"><i style="width:${pct[j.status]||20}%"></i></div><p class="muted small">${j.status==='pending'?'Aguardando worker pegar. A tela atualiza sozinha.':j.status==='processing'?'Agente executando agora.':j.status==='done'?'Resultado aplicado no CRM.':'Erro: '+esc(j.error)}</p></article>`).join(''):'<div class="card">Nenhum agente ainda. Toque em Buscar e comece.</div>';
+ $('leadsGrid').innerHTML=leads.length?leads.map((l,i)=>`<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${l.status==='demo_pronto'?'green':l.status==='criando_site'?'blue':''}">${esc(statusLabel(l.status))}</span><h3>${esc(l.name)}</h3><p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}</p><p class="small">${esc(l.notes||'')}</p><p class="small"><b>Próximo toque:</b> ${esc(l.next_touch||'toque para definir')}</p><button class="big" onclick="detail(${l.id})">Abrir ficha</button></article>`).join(''):'<div class="card">Nenhuma loja neste filtro. Toque em Buscar e envie uma busca para a fila.</div>';
+ const jobName={lead_search:'Buscar lojas',enrich_lead:'Levantar dados da loja',find_references:'Pesquisar referências',create_site:'Criar site do zero'};
+ $('jobsGrid').innerHTML=S.jobs.length?S.jobs.map((j,i)=>{const active=['pending','processing'].includes(j.status);const waited=active&&Date.now()/1000-(j.created_at||0)>45;return `<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${j.status==='done'?'green':j.status==='error'?'red':'blue'}">${esc(stageLabel(j))}</span><h3>${esc(jobName[j.type]||j.type)}</h3><div class="progress ${active?'live':''}"><i style="width:${j.progress||(j.status==='done'?100:20)}%"></i></div><p class="muted small">${j.status==='done'?'Concluído. Resultado salvo.':j.status==='error'?'Erro: '+esc(j.error):waited?'Continua na fila. Pode usar o CRM e voltar aqui para conferir.':j.status==='pending'?'Na fila. Começa quando o worker pegar.':'Worker trabalhando. Atualiza aqui.'}</p><p class="small"><b>Tempo:</b> ${active?`<span data-elapsed="${j.created_at||''}">${elapsedText(j.created_at)}</span>`:elapsedText(j.created_at,j.updated_at)} · <b>Etapa:</b> ${esc(stageLabel(j))}${active&&j.status==='pending'&&workerStale()?' · <b>agente ainda não pegou</b>':''}${active&&j.updated_at&&Date.now()/1000-j.updated_at>60?' · sem atualização há '+elapsedText(j.updated_at):''}</p></article>`}).join(''):'<div class="card">Nenhum pedido ainda. Toque em Buscar e comece.</div>';
+ updateSearchStatus();
 }
-function datePlus(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function datePlus(days){const d=new Date();d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')} function todayLocal(){return datePlus(0)} function greeting(){let h;try{h=Number(new Intl.DateTimeFormat('pt-BR',{hour:'numeric',hour12:false,timeZone:'America/Fortaleza'}).format(new Date()))%24}catch(e){h=new Date().getHours()}return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+function normalizeWhatsApp(raw){let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0')&&(d.length===11||d.length===12))d=d.slice(1);if(d.length===10||d.length===11)d='55'+d;return /^55[1-9][0-9](?:9\d{8}|[2-5]\d{7})$/.test(d)?d:''}
+function formatWhatsApp(d){if(!d)return '';const s=d.slice(4);return '+55 ('+d.slice(2,4)+') '+(s.length===9?s.slice(0,5)+'-'+s.slice(5):s.slice(0,4)+'-'+s.slice(4))}
+function approvedLink(p){const u=p?.preview_url||'';return p?.approved_for_share&&safeUrl(u)?u:''}
+function whatsappMessage(l,link){const niche=String(l.niche||'').trim();const fim=link?`Preparei um modelo demonstrativo, sem compromisso e sem custo para ver: ${link}`:'Posso te mostrar um modelo demonstrativo, sem compromisso e sem custo para ver como ficaria?';return `${greeting()}, vi o perfil de ${l.name} e gostei do trabalho de vocês${niche?' com '+niche:''}. Aqui é da Vitrine Digital: crio sites para vender mais, com pedidos organizados no WhatsApp e pagamento online. ${fim}`}
 function detail(id,scroll=true){
  openLeadId=id;
  const l=S.leads.find(x=>x.id===id);if(!l)return;
  const refs=S.refs.filter(r=>r.lead_id===id), projects=S.projects.filter(p=>p.lead_id===id), hist=S.history.filter(h=>h.lead_id===id);
- const project=projects[0], link=project?.preview_url||'';
- const msg=`Boa tarde! Aqui é da Vitrine Digital. Preparei um modelo demonstrativo de site para a ${l.name}, sem compromisso e sem custo para ver. ${link?'Olha como ficaria: '+link:'Posso te enviar o modelo para você ver como ficaria?'}`;
- const wa=l.whatsapp?`https://wa.me/${String(l.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`:'';
+ const project=projects[0], rawLink=project?.preview_url||'', link=approvedLink(project);
+ const shareLink=(link&&['respondeu','aprovada_para_abordar','demo_pronto','demo_enviado'].includes(l.status))?link:'';
+ const msg=whatsappMessage(l,shareLink);
+ const waNumber=normalizeWhatsApp(l.whatsapp), waMode=shareLink?'demo':'permissao';
+ const wa=waNumber?`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`:''; const sendBlock=!waNumber?'WhatsApp inválido/não confirmado — conferir DDI+DDD+número, não enviar.':(l.status==='demo_pronto'&&!link)?'Demo aguardando sua aprovação — confira e aprove o link acima antes de abordar. Não abordar no silêncio.':(l.next_touch&&l.next_touch>todayLocal())?`Toque já feito — próximo só em ${l.next_touch}. Não repetir antes.`:'';
  const styles=['moderno','clean','luxuoso','colorido','minimalista'];
  const pages=['inicial','catálogo','produto','sacola','checkout','sobre','painel'];
- const statuses=['nova','abordada','respondeu','demo_pronto','demo_enviado','fechada','perdida'];
+ const statuses=['nova','abordada','aprovada_para_abordar','respondeu','demo_pronto','demo_enviado','criando_site','fechada','perdida'];
  const touches=[['Hoje',0],['Amanhã',1],['3 dias',3],['7 dias',7]];
+ const colors=[['cor da logo','linear-gradient(135deg,#f5c518,#2563eb)'],['preto + dourado','#101014'],['branco clean','#ffffff'],['vermelho','#dc2626'],['azul','#2563eb'],['verde','#16a34a'],['rosa','#ec4899'],['laranja','#f97316']];
  const quickNotes=['Respondeu bem','Pediu preço','Vai pensar','Não gostou das cores','Quer ajustar visual','Chamar fora do pico'];
- $('detail').innerHTML=`<div class="panel" style="margin-top:16px"><span class="pill">${esc(statusLabel(l.status))}</span><h2 style="margin-top:10px">${esc(l.name)}</h2>
+ const refJobs=S.jobs.filter(j=>j.lead_id===id&&j.type==='find_references');
+ const latestRefJob=refJobs[0], activeRefJob=refJobs.find(j=>['pending','processing'].includes(j.status));
+ const fixedRefUrls=['https://bom-trigo-delivery.base44.app','https://acaidoedu.base44.app'];
+ const refCards=refs.slice(0,5).map(r=>{const u=safeUrl(r.url);const fixed=fixedRefUrls.includes(String(r.url||'').replace(/\/$/,''));return `<article class="refCard" ${u?`onclick="openRef(${r.id})" title="Abrir referência"`:''}><span class="pill blue">${esc(r.niche||l.niche)}</span>${fixed?' <span class="pill green">fixa aprovada</span>':''}<h3>${esc(r.title)}</h3><p class="muted small"><b>Por que esta:</b> ${esc(r.notes||'Motivo não informado — conferir antes de escolher.')}</p>${u?`<p class="small"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(u)}</a></p>`:'<p class="muted small">Link não confirmado.</p>'}<button class="big gold" onclick="event.stopPropagation();chooseRef(${r.id},this)">Escolher esta e criar</button></article>`}).join('');
+ let refStatus='';
+ if(activeRefJob)refStatus=`<div class="progress live"><i style="width:${activeRefJob.progress||45}%"></i></div><p class="muted">${activeRefJob.status==='pending'?'Na fila, aguardando o agente pegar.':'Agente pesquisando'} Até 5 referências reais do nicho · <span data-elapsed="${activeRefJob.created_at||''}">${elapsedText(activeRefJob.created_at)}</span>. Atualiza sozinho; se travar, destrava e libera tentar de novo.</p>`;
+ else if(latestRefJob&&latestRefJob.status==='error')refStatus=`<div class="warn"><b>Referências não vieram.</b> ${esc(latestRefJob.error||'O agente não concluiu. Nada foi inventado.')}</div><button class="big secondary" style="margin-top:8px" onclick="retryRefs(${id})">Tentar de novo</button>`;
+ else if(!refs.length&&latestRefJob&&latestRefJob.status==='done')refStatus=`<div class="warn"><b>Sem referência real válida ainda.</b> O agente terminou sem nome, link https e motivo conferíveis. Nada foi inventado.</div><button class="big secondary" style="margin-top:8px" onclick="retryRefs(${id})">Tentar de novo</button>`;
+ else if(!refs.length)refStatus=`<p class="muted">Nenhuma referência ainda.</p><button class="big secondary" onclick="retryRefs(${id})">Buscar até 5 referências</button>`;
+ else if(refs.length<5)refStatus=`<button class="secondary" onclick="retryRefs(${id})">Buscar mais referências (até 5)</button>`;
+ $('detail').innerHTML=`<div class="panel" style="margin-top:16px"><button class="secondary" onclick="closeDetail();goTab('crm')">← Voltar</button> <span class="pill">${esc(statusLabel(l.status))}</span><h2 style="margin-top:10px">${esc(l.name)}</h2>
  <div class="warn"><b>Confira o WhatsApp antes de enviar.</b> O botão já monta a mensagem, mas número errado queima a abordagem.</div>
- <p class="meta"><b>Nicho/cidade:</b> ${esc(l.niche)} · ${esc(l.city)}<br><b>Instagram:</b> ${esc(l.instagram||'a confirmar')}<br><b>WhatsApp:</b> ${esc(l.whatsapp||'a confirmar')}<br><b>Endereço:</b> ${esc(l.address||'agente levanta')}<br><b>Horário:</b> ${esc(l.hours||'agente levanta')}<br><b>Avaliação:</b> ${esc(l.rating||'agente levanta')}<br><b>Produtos:</b> ${esc(l.products||'agente levanta')}<br><b>Cores:</b> ${esc(l.colors||'agente levanta')}<br><b>Site atual:</b> ${esc(l.website||'sem site aparente')}</p>
- <div class="row"><button onclick="job('enrich_lead',${id},{auto:true})">Levantar tudo da loja</button><button class="secondary" onclick="job('find_references',${id},{niche:'${esc(l.niche)}',auto:true})">Buscar referências</button></div>
- <h3 style="margin-top:22px">Status com 1 toque</h3><div class="chips">${statuses.map(s=>`<button class="chip ${l.status===s?'selected':''}" onclick="quickUpdate(${id},{status:'${s}'})">${statusLabel(s)}</button>`).join('')}</div>
- <h3>Próximo toque automático</h3><div class="chips">${touches.map(([label,d])=>`<button class="chip ${l.next_touch===datePlus(d)?'selected':''}" onclick="quickUpdate(${id},{next_touch:'${datePlus(d)}'})">${label}</button>`).join('')}</div>
- <h3>Nota rápida</h3><div class="chips">${quickNotes.map(n=>`<button class="chip" onclick="quickNote(${id},'${n}')">${n}</button>`).join('')}</div>
- <h3 style="margin-top:22px">Estilo do demo</h3><div class="chips">${styles.map(s=>`<button class="chip ${pick.style===s?'selected':''}" onclick="pick.style='${s}';detail(${id},false)">${s}</button>`).join('')}</div>
- <h3>Páginas inclusas</h3><div class="chips">${pages.map(p=>`<button class="chip ${pick.pages.has(p)?'selected':''}" onclick="togglePage('${p}',${id})">${p}</button>`).join('')}</div>
- <h3 style="margin-top:22px">Referências para escolher</h3>
- ${refs.length?refs.map(r=>`<div class="refCard"><span class="pill blue">${esc(r.niche||l.niche)}</span><h3>${esc(r.title)}</h3><p class="muted small">${esc(r.notes||'Estrutura e visual como referência. Dados trocados pelos reais da loja.')}</p>${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Ver referência</a></p>`:''}<button class="big gold" onclick="chooseRef(${r.id})">Escolher esta e criar</button></div>`).join(''):'<div class="progress live"><i style="width:45%"></i></div><p class="muted">Agente buscando até 5 referências bonitas do nicho. A tela atualiza sozinha.</p>'}
- <h3 style="margin-top:22px">Site criado</h3>${project?`<span class="pill ${project.status==='pronto'?'green':'blue'}">${esc(project.status)}</span><div class="progress ${project.status==='pronto'?'':'live'}"><i style="width:${project.status==='pronto'?100:68}%"></i></div>${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p>`:'<p class="muted">Agente criando do zero. Quando terminar, o link aparece aqui.</p>'}<details><summary>Plano B: colar link Base44</summary><input id="previewUrl" placeholder="https://loja.base44.app"><div class="row"><button class="secondary" onclick="savePreview(${project.id})">Salvar link</button>${project.has_html?`<a class="btn secondary" href="/api/projects/${project.id}/download">Baixar HTML</a>`:''}</div></details>`:'<p class="muted">Escolha uma referência acima. O agente cria sem template pronto.</p>'}
- <h3 style="margin-top:22px">Enviar sem escrever nada</h3><div class="card" style="box-shadow:none"><p class="small">${esc(msg)}</p></div>
- ${wa?`<a class="btn whats big" target="_blank" rel="noopener" href="${wa}" onclick="markSent(${id})">Enviar para o WhatsApp da loja</a>`:'<p class="muted">WhatsApp não confirmado. Toque em “Levantar tudo da loja”.</p>'}
- <h3 style="margin-top:22px">Histórico</h3>${hist.map(h=>`<p class="small">• ${esc(h.text)}</p>`).join('')||'<p class="muted">Sem histórico.</p>'}
+ <p class="meta"><b>Notas:</b> ${esc(l.notes||'—')}<br><b>Fonte:</b> ${esc(l.source||'a confirmar')}<br><b>Próximo toque:</b> ${esc(l.next_touch||'a definir')}<br><b>Nicho/cidade:</b> ${esc(l.niche)} · ${esc(l.city)}<br><b>Instagram:</b> ${esc(l.instagram||'a confirmar')}<br><b>WhatsApp:</b> ${waNumber?esc(formatWhatsApp(waNumber))+' (conferir antes de enviar)':esc(l.whatsapp?'inválido/sem DDD: '+l.whatsapp:'a confirmar')}<br><b>Endereço:</b> ${esc(l.address||'a confirmar — sem fonte ainda')}<br><b>Horário:</b> ${esc(l.hours||'a confirmar — sem fonte ainda')}<br><b>Avaliação:</b> ${esc(l.rating||'a confirmar — sem fonte ainda')}<br><b>Produtos:</b> ${esc(l.products||'a confirmar — sem fonte ainda')}<br><b>Cores:</b> ${esc(l.colors||'a confirmar — sem fonte ainda')}<br><b>Site atual:</b> ${esc(l.website||'a confirmar — sem fonte ainda')}</p>
+ <div class="row"><button onclick="job('enrich_lead',${id},{auto:true})">Levantar dados da loja</button><button class="secondary" onclick="jobRefs(${id})">Buscar referências</button></div>
+ <h3 style="margin-top:22px">Status com 1 toque</h3><div class="chips">${statuses.map(s=>`<button aria-pressed="${l.status===s}" class="chip ${l.status===s?'selected':''}" onclick="quickUpdate(${id},{status:'${s}'})">${statusLabel(s)}</button>`).join('')}</div>
+ <h3>Próximo toque</h3><div class="chips">${touches.map(([label,d])=>`<button aria-pressed="${l.next_touch===datePlus(d)}" class="chip ${l.next_touch===datePlus(d)?'selected':''}" onclick="quickUpdate(${id},{next_touch:'${datePlus(d)}'})">${label}</button>`).join('')}${l.next_touch&&!touches.some(([,d])=>datePlus(d)===l.next_touch)?`<button aria-pressed="true" class="chip selected" onclick="toast('Próximo toque atual: ${esc(l.next_touch)}')">Atual: ${esc(l.next_touch.split('-').reverse().slice(0,2).join('/'))}</button>`:''}</div>
+ <h3>Nota rápida</h3><div class="chips">${quickNotes.map(n=>{const done=hist.some(h=>h.text===n);return `<button aria-pressed="${done}" class="chip ${done?'selected':''}" onclick="quickNote(${id},'${n}')">${n}</button>`}).join('')}</div>
+ <h3 style="margin-top:22px">Estilo do demo</h3><div class="chips">${styles.map(s=>`<button aria-pressed="${pick.style===s}" class="chip ${pick.style===s?'selected':''}" onclick="pick.style='${s}';detail(${id},false)">${s}</button>`).join('')}</div>
+ <h3>Páginas inclusas</h3><div class="chips">${pages.map(p=>`<button aria-pressed="${pick.pages.has(p)}" class="chip ${pick.pages.has(p)?'selected':''}" onclick="togglePage('${p}',${id})">${p}</button>`).join('')}</div>
+ <h3>Cor do demo</h3><div class="chips">${colors.map(([c,bg])=>`<button aria-pressed="${pick.color===c}" class="chip ${pick.color===c?'selected':''}" onclick="pick.color='${c}';detail(${id},false)"><span class="swatch" style="background:${bg}"></span>${c}</button>`).join('')}</div>
+ <h3>Preço mensal</h3><div class="stepper"><button class="secondary" aria-label="Diminuir 10 reais" onclick="stepPrice(-10,${id})">− R$ 10</button><button aria-pressed="true" class="chip selected priceNow" onclick="pick.price=89.9;detail(${id},false)">${fmtPrice(pick.price)}/mês</button><button class="secondary" aria-label="Aumentar 10 reais" onclick="stepPrice(10,${id})">+ R$ 10</button></div>
+ <div class="chips" style="margin-top:8px"><button aria-pressed="${pick.price===89.9}" class="chip ${pick.price===89.9?'selected':''}" onclick="pick.price=89.9;detail(${id},false)">Padrão R$ 89,90</button><button aria-pressed="${pick.domain}" class="chip ${pick.domain?'selected':''}" onclick="pick.domain=!pick.domain;detail(${id},false)">Com domínio: +R$ 100 só no 1º mês</button></div>
+ <p class="muted small">Preço interno: só falar depois do interesse. Não vai na primeira mensagem do WhatsApp.</p>
+ <div class="summary"><div><small>Configuração do demo</small><b>${esc(pick.style)} · ${esc(pick.color)} · ${[...pick.pages].join(', ')}</b><small>${pick.domain?'1º mês '+fmtPrice(pick.price+100)+' com domínio, depois '+fmtPrice(pick.price)+'/mês':fmtPrice(pick.price)+'/mês sem domínio'}</small></div><span class="pill">Automático</span></div>
+ <h3 style="margin-top:22px">Referências para escolher (até 5)</h3>
+ ${refCards}${refStatus}
+ <h3 style="margin-top:22px">Modelo demonstrativo</h3>${project?`<span class="pill ${project.status==='pronto'?'green':'blue'}">${project.status==='pronto'?'Demo pronto':'Criando demo'}</span><div class="progress ${project.status==='pronto'?'':'live'}"><i style="width:${project.status==='pronto'?100:68}%"></i></div>${safeUrl(rawLink)?`<p><a href="${esc(safeUrl(rawLink))}" target="_blank" rel="noopener noreferrer">${esc(rawLink)}</a></p><p><span class="pill ${link?'green':'red'}">${link?'Link aprovado para compartilhar':'Link NÃO aprovado: não vai na mensagem'}</span></p><button class="secondary" onclick="approveShare(${project.id},${link?'false':'true'})">${link?'Retirar aprovação do link':'Conferi: aprovar link para enviar à loja'}</button>`:'<p class="muted">Criação na fila. O link aparece aqui para você conferir e aprovar.</p>'}<details><summary>Plano B: colar link Base44 (só se o agente não devolver)</summary><p class="muted small">Colar não aprova: depois confira o link e toque em aprovar.</p><label for="previewUrl">Link do demo no Base44</label><input id="previewUrl" placeholder="https://loja.base44.app"><div class="row"><button class="secondary" onclick="savePreview(${project.id})">Salvar link Base44</button>${project.has_html?`<a class="btn secondary" href="/api/projects/${project.id}/download">Baixar HTML</a>`:''}</div></details>`:'<p class="muted">Escolha uma referência acima para enviar a criação para a fila.</p>'}
+ <h3 style="margin-top:22px">${shareLink?'Mensagem com demo aprovado':'Mensagem pedindo permissão (sem link)'}</h3><div class="card" style="box-shadow:none"><p class="small">${esc(msg)}</p><p class="muted small">Sem preço nesta mensagem. Quem envia é você, pelo seu WhatsApp. ${shareLink?'Link aprovado incluído.':'Nenhum link nesta mensagem: primeiro a loja autoriza ver o modelo.'}</p></div>
+ <div class="row"><button class="secondary" onclick="copyMsg(${id})">Copiar mensagem pronta</button>${l.instagram?`<a class="btn secondary" target="_blank" rel="noopener" href="https://instagram.com/${esc(String(l.instagram).replace('@','').replace(/[^A-Za-z0-9._]/g,''))}">Abrir Instagram da loja</a>`:''}</div>
+ <div class="warn" style="margin-top:10px"><b>Confira nome, @, número e texto antes de abrir:</b> ${esc(l.name)} · ${esc(l.instagram||'@ a confirmar')} · ${esc(waNumber?formatWhatsApp(waNumber):'sem WhatsApp válido')}</div>${sendBlock?`<p class="warn" style="margin-top:10px">${esc(sendBlock)}</p>`:`<a class="btn whats big" style="margin-top:8px" target="_blank" rel="noopener" href="${wa}" onclick="return confirmSend(event,${id},'${waMode}')">${shareLink?'Conferi — abrir meu WhatsApp e enviar o demo':'Conferi — abrir meu WhatsApp e pedir permissão'}</a><p class="muted small">Ao abrir, registro só a sua ação e o toque em 3 dias. Não é confirmação de envio nem de leitura pela loja.</p>`}
+ <h3 style="margin-top:22px">Histórico</h3>${hist.map(h=>`<p class="small">• ${h.created_at?new Date(h.created_at*1000).toLocaleDateString('pt-BR'):''} ${esc(h.text)}</p>`).join('')||'<p class="muted">Sem histórico.</p>'}
  </div>`;
  if(scroll) $('detail').scrollIntoView({behavior:'smooth',block:'start'});
- const hasRefJob=S.jobs.some(j=>j.lead_id===id&&j.type==='find_references'&&['pending','processing'].includes(j.status));
- if(!refs.length&&!hasRefJob&&!autoRefTried.has(id)){autoRefTried.add(id);job('find_references',id,{niche:l.niche,auto:true},true)}
+ if(!refs.length&&!activeRefJob&&!latestRefJob&&!autoRefTried.has(id)){autoRefTried.add(id);job('find_references',id,{niche:l.niche,auto:true},true)}
 }
-function togglePage(p,id){pick.pages.has(p)?pick.pages.delete(p):pick.pages.add(p);detail(id,false)}
-async function quickUpdate(id,data){await api(`/api/leads/${id}/update`,{method:'POST',body:JSON.stringify(data)});toast('Atualizado');await load()}
-async function quickNote(id,text){await api(`/api/leads/${id}/history`,{method:'POST',body:JSON.stringify({text})});toast('Nota salva');await load()}
-async function job(type,lead_id,payload,silent=false){await api('/api/jobs',{method:'POST',body:JSON.stringify({type,lead_id,payload})});if(!silent)toast('Agente acionado');await load()}
-async function searchLeads(){await api('/api/jobs',{method:'POST',body:JSON.stringify({type:'lead_search',payload:{niche:pick.niche,city:pick.city,radius:pick.radius,filter:pick.filter,quantity:pick.qty,auto:true}})});toast('Busca iniciada pelo agente');await load();goTab('jobs')}
-async function presetSearch(niche,city){pick.niche=niche;pick.city=city;pick.filter='sem_site';pick.filterLabel='Sem site';pick.qty=10;buildPickers();await searchLeads()}
-async function addLead(){if(!$('newName').value.trim()){toast('Nome é o único campo necessário');return}await api('/api/leads',{method:'POST',body:JSON.stringify({name:$('newName').value,niche:pick.niche,city:pick.city,instagram:$('newIg').value,whatsapp:$('newWa').value,status:'nova'})});toast('Loja salva no CRM');await load();goTab('crm')}
-async function chooseRef(id){await api(`/api/refs/${id}/choose`,{method:'POST',body:JSON.stringify({style:pick.style,pages:[...pick.pages],auto:true})});toast('Criando demo do zero');await load()}
-async function savePreview(id){await api(`/api/projects/${id}/preview`,{method:'POST',body:JSON.stringify({preview_url:$('previewUrl').value})});toast('Link salvo');await load()}
-async function markSent(id){await api(`/api/leads/${id}/whatsapp-sent`,{method:'POST',body:'{}'});toast('Marcado como enviado · toque em 3 dias');setTimeout(load,500)}
-boot();setInterval(()=>{if(!$('app').classList.contains('hidden'))load().catch(()=>{})},8000);
+function fmtPrice(v){return 'R$ '+Number(v).toFixed(2).replace('.',',')}
+function stepPrice(d,id){pick.price=Math.min(299.9,Math.max(49.9,Math.round((pick.price+d)*10)/10));detail(id,false)}
+async function copyMsg(id){const l=S.leads.find(x=>x.id===id);const pr=S.projects.find(p=>p.lead_id===id);const msg=whatsappMessage(l,['respondeu','aprovada_para_abordar','demo_pronto','demo_enviado'].includes(l.status)?approvedLink(pr):'');try{await navigator.clipboard.writeText(msg);toast('Mensagem copiada (confira número e texto antes de enviar)')}catch(e){toast('Não consegui copiar neste aparelho')}}
+function togglePage(p,id){if(pick.pages.has(p)&&pick.pages.size===1){toast('Deixe pelo menos uma página no demo');return}pick.pages.has(p)?pick.pages.delete(p):pick.pages.add(p);detail(id,false)}
+async function quickUpdate(id,data){try{await api(`/api/leads/${id}/update`,{method:'POST',body:JSON.stringify(data)});toast('Salvo automaticamente');await load()}catch(e){toast('Não salvou: '+e.message)}}
+async function quickNote(id,text){try{await api(`/api/leads/${id}/history`,{method:'POST',body:JSON.stringify({text})});toast('Nota salva');await load()}catch(e){toast('Não salvou: '+e.message)}}
+function jobRefs(id){const l=S.leads.find(x=>x.id===id);job('find_references',id,{niche:l?l.niche:'',auto:true})}
+async function job(type,lead_id,payload,silent=false){
+ const tempId=-Date.now()-Math.floor(Math.random()*999);
+ S.jobs=[{id:tempId,type,lead_id,status:'pending',stage:'na_fila',progress:8,created_at:Math.floor(Date.now()/1000),payload},...S.jobs];render();
+ if(!silent)toast('Pedido na fila');
+ try{
+  const d=await api('/api/jobs',{method:'POST',body:JSON.stringify({type,lead_id,payload})});
+  S.jobs=S.jobs.filter(j=>j.id!==tempId);
+  if(d.worker_last_seen!==undefined)workerLastSeen=d.worker_last_seen;
+  if(d.id){S.jobs=[{id:d.id,type,lead_id,status:d.status,stage:d.stage,progress:d.progress,created_at:d.created_at||Math.floor(Date.now()/1000),updated_at:d.updated_at,payload},...S.jobs.filter(j=>j.id!==d.id)];knownJobStatus[d.id]=d.status;render();schedulePoll();pollFast()}
+  else await load();
+  return d;
+ }catch(e){S.jobs=S.jobs.filter(j=>j.id!==tempId);render();if(!silent)toast('Não consegui iniciar: '+e.message);throw e}
+}
+async function searchLeads(auto=false){clearTimeout(autoSearchTimer);const _as=$('autoStatus');if(_as)_as.textContent='Buscando…';
+ const payload={niche:pick.niche,city:pick.city,radius:pick.radius,filter:pick.filter,quantity:pick.qty,auto:!!auto};
+ const key=['leadCache',payload.niche,payload.city,payload.radius,payload.filter].join('|');currentSearchKey=key;searchNote='';
+ try{const saved=JSON.parse(localStorage.getItem(key)||'[]');const arr=Array.isArray(saved)?saved:(saved.leads||[]);if(arr.length){instantLeads=arr.slice(0,payload.quantity);instantSource='resultado salvo neste aparelho';instantAt=Array.isArray(saved)?0:(saved.at||0);renderInstant()}}catch(e){}
+ const tempId=-Date.now();searchStartedAt=Math.floor(Date.now()/1000);currentSearchId=tempId;
+ S.jobs=[{id:tempId,type:'lead_search',status:'pending',stage:'na_fila',progress:8,created_at:searchStartedAt,payload},...S.jobs];render();updateSearchStatus();
+ toast(auto?'Busca automática iniciada':'Busca iniciada — o que já está salvo aparece aqui embaixo');
+ const btn=$('searchBtn');if(btn)btn.disabled=true;
+ const slowTimer=setTimeout(()=>{searchNote='Servidor demorando para responder (pode estar acordando). Não precisa tocar de novo.';updateSearchStatus()},2500);
+ try{
+  const d=await api('/api/jobs',{method:'POST',body:JSON.stringify({type:'lead_search',payload})});
+  if(d.worker_last_seen!==undefined)workerLastSeen=d.worker_last_seen;
+  S.jobs=S.jobs.filter(j=>j.id!==tempId);
+  S.jobs=[{id:d.id,type:'lead_search',status:d.status,stage:d.stage,progress:d.progress,created_at:d.created_at||searchStartedAt,updated_at:d.updated_at,payload},...S.jobs.filter(j=>j.id!==d.id)];
+  knownJobStatus[d.id]=d.status;currentSearchId=d.id;searchNote='';
+  if(d.cached_leads?.length){instantLeads=d.cached_leads.slice(0,payload.quantity);instantSource=d.cache_source||'resultado salvo';instantAt=d.cached_at||0;saveLocalCache(instantAt);renderInstant();toast(instantLeads.length+(instantLeads.length===1?' loja':' lojas')+' na tela. Atualizando em segundo plano.')}
+  render();updateSearchStatus();schedulePoll();pollFast();
+ }catch(e){S.jobs=S.jobs.filter(j=>j.id!==tempId);currentSearchId=null;searchNote='Não consegui iniciar: '+e.message+'. Toque em Buscar para tentar de novo.';render();updateSearchStatus();toast('Não consegui iniciar: '+e.message)}
+ finally{clearTimeout(slowTimer);if(btn)btn.disabled=false}
+}
+async function presetSearch(niche,city){pick.niche=niche;pick.city=city;pick.filter='sem_site';pick.filterLabel='Sem site';pick.qty=10;buildPickers();goTab('leads');await searchLeads()}
+let addingLead=false;async function addLead(){if(addingLead)return;if(!$('newName').value.trim()){toast('Nome é o único campo necessário');return}addingLead=true;try{await api('/api/leads',{method:'POST',body:JSON.stringify({name:$('newName').value,niche:pick.niche,city:pick.city,instagram:$('newIg').value,whatsapp:$('newWa').value,status:'nova'})});toast('Loja salva no CRM');await load();goTab('crm')}catch(e){toast(e.message)}finally{addingLead=false}}
+function openRef(id){const r=S.refs.find(x=>x.id===id);const u=safeUrl(r?.url);if(u)window.open(u,'_blank','noopener')}
+async function retryRefs(id){const l=S.leads.find(x=>x.id===id);autoRefTried.delete(id);try{await job('find_references',id,{niche:l?.niche||'',auto:true})}catch(e){toast('Não consegui buscar: '+e.message)}}
+async function chooseRef(id,btn){if(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent='Enviando criação…'}try{const d=await api(`/api/refs/${id}/choose`,{method:'POST',body:JSON.stringify({style:pick.style,color:pick.color,price_monthly:pick.price,domain_first_month:pick.domain,pages:[...pick.pages],auto:true})});toast(d.deduplicated?'Criação já estava na fila':'Demo na fila de criação');await load()}catch(e){toast(e.message);if(btn){btn.disabled=false;btn.textContent='Escolher esta e criar'}}}
+async function savePreview(id){try{await api(`/api/projects/${id}/preview`,{method:'POST',body:JSON.stringify({preview_url:$('previewUrl').value})});toast('Link Base44 salvo. Confira e aprove para compartilhar.');await load()}catch(e){toast(e.message)}}
+async function approveShare(id,approved){try{await api(`/api/projects/${id}/approve-share`,{method:'POST',body:JSON.stringify({approved})});toast(approved?'Link aprovado para compartilhar':'Aprovação do link retirada');await load()}catch(e){toast(e.message)}}
+function confirmSend(ev,id,mode){const l=S.leads.find(x=>x.id===id);const pr=S.projects.find(p=>p.lead_id===id);const link=mode==='demo'?approvedLink(pr):'';const number=normalizeWhatsApp(l.whatsapp);if(!number||(mode==='demo'&&!link)){ev.preventDefault();toast('Confira número/link aprovado antes de abrir');return false}if(!confirm(`Confira antes de abrir seu WhatsApp:\n${l.name}\n${l.instagram||'@ a confirmar'}\nWhatsApp: ${formatWhatsApp(number)}\n\n${whatsappMessage(l,link)}\n\nÉ essa loja, esse número e esse texto mesmo?`)){ev.preventDefault();return false}markSent(id,mode);return true} async function markSent(id,mode='demo'){try{await api(`/api/leads/${id}/whatsapp-sent`,{method:'POST',body:JSON.stringify({mode})});toast(mode==='demo'?'Ação registrada: demo marcado como enviado por você · toque em 3 dias · sem confirmação da loja':'Ação registrada: permissão pedida por você · toque em 3 dias · sem confirmação da loja');setTimeout(load,500)}catch(e){toast('Não marquei: '+e.message)}}
+boot();
+clearInterval(elapsedTimer);elapsedTimer=setInterval(()=>{document.querySelectorAll('[data-elapsed]').forEach(el=>el.textContent=elapsedText(Number(el.dataset.elapsed)));updateSearchStatus()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').classList.contains('hidden'))pollFast()});
 </script></body></html>
