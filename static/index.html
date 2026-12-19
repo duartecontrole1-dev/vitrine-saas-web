@@ -1,87 +1,180 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vitrine SaaS</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f4ef;color:#171717}header{position:sticky;top:0;background:#111;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.logo{font-weight:900;letter-spacing:.02em}.logo span{color:#f5c518}main{max-width:1180px;margin:auto;padding:18px}.hero{background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 35px #0001}
-h1{font-size:clamp(28px,6vw,52px);line-height:1;margin:0 0 10px}h2{margin:0 0 12px}.muted{color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
-.card{background:#fff;border:1px solid #e7e1d5;border-radius:18px;padding:16px;box-shadow:0 6px 22px #0000000d}.pill{display:inline-block;background:#fff3bf;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}
-button,.btn{background:#111;color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#eee;color:#111}
-button.whats{background:#16a34a}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:5px 0 10px;background:#fff}label{font-size:13px;font-weight:800}
-.tabs{display:flex;gap:8px;overflow:auto;padding:14px 0}.tabs button{background:#e9e4d8;color:#111;white-space:nowrap}.tabs button.active{background:#111;color:#fff}
-.hidden{display:none}.warn{background:#fff7d6;border:1px solid #f5c518;padding:12px;border-radius:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:13px}.status{font-weight:900}
-@media(max-width:640px){main{padding:12px}.hero{padding:18px}button,.btn{width:100%;text-align:center}.tabs button{width:auto}}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vitrine SaaS</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#101014;--muted:#6b6b72;--card:rgba(255,255,255,.82);--line:rgba(16,16,20,.09);--yellow:#f5c518;--blue:#2563eb;--red:#dc2626;--green:#16a34a;--radius:24px;--shadow:0 18px 50px rgba(16,16,20,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30vmax;z-index:-2;background:radial-gradient(circle at 18% 12%,rgba(245,197,24,.42),transparent 34%),radial-gradient(circle at 88% 8%,rgba(37,99,235,.28),transparent 32%),radial-gradient(circle at 72% 92%,rgba(220,38,38,.18),transparent 34%),linear-gradient(145deg,#fbf8f1,#efe9dc);animation:drift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.34;background-image:linear-gradient(rgba(16,16,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,20,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+@keyframes drift{to{transform:translate3d(4vmax,2vmax,0) rotate(4deg) scale(1.04)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes shine{to{transform:translateX(220%) skewX(-18deg)}}
+@keyframes pulseDot{50%{transform:scale(1.55);opacity:.45}}
+@keyframes barber{to{background-position:28px 0}}
+header{position:sticky;top:0;z-index:20;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:rgba(244,241,234,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:950;letter-spacing:-.03em}.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#101014;color:var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:20px}.logo small{display:block;color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+main{max-width:1180px;margin:auto;padding:16px 14px 104px}.hidden{display:none!important}
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:24px;background:linear-gradient(145deg,rgba(16,16,20,.96),rgba(28,28,36,.94));color:white;box-shadow:var(--shadow);animation:rise .55s both}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-110px;top:-150px;background:radial-gradient(circle,var(--yellow),transparent 68%);opacity:.75;filter:blur(4px)}
+.hero:after{content:"";position:absolute;inset:auto -20% -55% 35%;height:240px;background:radial-gradient(ellipse,rgba(37,99,235,.65),transparent 68%);filter:blur(18px)}
+.hero>*{position:relative;z-index:1}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;font-weight:900}.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulseDot 1.6s infinite}
+h1{font-size:clamp(34px,9vw,64px);line-height:.94;letter-spacing:-.055em;margin:16px 0 10px;max-width:720px}h1 em{font-style:normal;color:var(--yellow)}h2{font-size:24px;letter-spacing:-.035em;margin:0}h3{letter-spacing:-.025em}.muted{color:var(--muted)}.hero .muted{color:rgba(255,255,255,.72)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{padding:14px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.stat b{display:block;font-size:26px}.stat span{font-size:12px;color:rgba(255,255,255,.68);font-weight:800}
+.tabs{position:sticky;top:63px;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;margin:14px 0;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(16,16,20,.08)}
+.tabs button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:11px 6px;font-weight:950;cursor:pointer;transition:.25s}.tabs button.active{background:#101014;color:white;box-shadow:0 8px 20px rgba(0,0,0,.18);transform:translateY(-1px)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 36px rgba(16,16,20,.07);backdrop-filter:blur(16px)}
+.panel{animation:rise .45s both}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.card{transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .5s both}.card:active{transform:scale(.985)}@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(16,16,20,.18)}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fff1b8;color:#5c4700;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.04em}.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.green{background:#dcfce7;color:#166534}.pill.red{background:#fee2e2;color:#991b1b}
+button,.btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:13px 17px;background:#101014;color:white;font-weight:950;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .18s,box-shadow .18s,background .18s;box-shadow:0 10px 24px rgba(16,16,20,.16)}button:active,.btn:active{transform:scale(.97)}button.secondary,.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}button.whats{background:linear-gradient(135deg,#22c55e,#15803d)}button.gold{background:linear-gradient(135deg,#ffe066,var(--yellow));color:#171200}button:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;padding:17px;font-size:16px}.big:after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.8s infinite}
+.sectionHead{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:22px 2px 12px}.sectionHead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.choiceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choiceGrid.wide{grid-template-columns:repeat(2,1fr)}
+.choice{min-height:76px;padding:12px;border-radius:20px;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center}.choice svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.choice b{font-size:13px;line-height:1.15;overflow-wrap:anywhere}.choice span{font-size:11px;color:var(--muted);font-weight:750}.choice.selected{background:#101014;color:white;border-color:#101014;box-shadow:0 14px 30px rgba(16,16,20,.22);animation:pop .28s}.choice.selected span{color:rgba(255,255,255,.66)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:10px 14px}.chip.selected{background:var(--yellow);border-color:var(--yellow);color:#171200;animation:pop .25s}
+.summary{margin:16px 0;padding:15px;border-radius:20px;background:#101014;color:white;display:flex;justify-content:space-between;gap:12px;align-items:center}.summary small{color:rgba(255,255,255,.65);font-weight:800}.summary b{display:block;margin-top:3px}
+.progress{height:10px;border-radius:999px;background:rgba(16,16,20,.09);overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--yellow),#f59e0b);transition:width .7s cubic-bezier(.2,.8,.2,1)}.progress.live i{background:repeating-linear-gradient(45deg,var(--blue) 0 14px,#60a5fa 14px 28px);background-size:28px 28px;animation:barber .8s linear infinite}
+.warn{padding:13px 14px;border-radius:18px;background:#fff7d6;border:1px solid #f2d24b;font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.small{font-size:13px}.meta{line-height:1.65;color:#3f3f46}.meta b{color:var(--ink)}
+input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:white;font:inherit;margin:6px 0 10px}label{font-size:12px;font-weight:950;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}details{margin-top:14px}summary{cursor:pointer;font-weight:950;padding:10px 0}
+.refCard{border:1px solid var(--line);border-radius:22px;padding:16px;background:linear-gradient(145deg,white,#faf7ef);margin:10px 0;transition:.25s}.refCard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,90px);background:#101014;color:white;padding:13px 18px;border-radius:999px;font-weight:900;box-shadow:var(--shadow);transition:.35s cubic-bezier(.2,.9,.2,1);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.loginWrap{min-height:calc(100vh - 120px);display:grid;place-items:center}.loginCard{width:min(440px,100%);animation:rise .5s both}.avatar{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--yellow),#ff8a00);font-weight:950;font-size:22px;margin-bottom:14px}
+.bottomHint{position:fixed;left:14px;right:14px;bottom:14px;z-index:12;display:none;padding:8px;border-radius:999px;background:rgba(16,16,20,.88);color:white;text-align:center;font-size:12px;font-weight:900;backdrop-filter:blur(14px)}
+@media(max-width:640px){main{padding:12px 10px 92px}.hero{padding:20px;border-radius:28px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:21px}.tabs{top:61px}.tabs button{font-size:12px;padding:10px 3px}.choiceGrid{grid-template-columns:repeat(3,1fr)}.choice{min-height:72px;padding:10px}.choice b{font-size:12px}.grid{grid-template-columns:1fr}.row>*{flex-basis:100%}.bottomHint{display:none}header{padding:10px 12px}}
+@media(min-width:900px){.choiceGrid{grid-template-columns:repeat(6,1fr)}.choiceGrid.wide{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><div class="logo">VITRINE <span>SAAS</span></div><button class="secondary" onclick="logout()">Sair</button></header>
+<header><div class="logo"><div class="mark">V</div><div>Vitrine SaaS<small>CRM + agentes</small></div></div><button class="secondary" onclick="logout()">Sair</button></header>
 <main>
-<section id="login" class="hero hidden"><h1>Entrar na Vitrine</h1><p class="muted">Área do dono. CRM, leads, referências e criação de sites.</p>
-<label>Senha</label><input id="password" type="password" autocomplete="current-password"><button onclick="login()">Entrar</button><p id="loginErr" class="muted"></p></section>
+<section id="login" class="loginWrap hidden"><div class="panel loginCard"><div class="avatar">V</div><span class="pill">Área do dono</span><h1 style="font-size:42px">Entrar na Vitrine</h1><p class="muted">Toque, escolha e deixe o agente trabalhar.</p><label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"><button class="big gold" onclick="login()">Entrar agora</button><p id="loginErr" class="muted small"></p></div></section>
 
 <section id="app" class="hidden">
-<div class="hero"><span class="pill">CRM + agentes</span><h1>Sua loja vendendo pelo site.</h1>
-<p class="muted">Busque lojas, escolha uma, aprove a referência e envie o modelo no WhatsApp. Quando um agente estiver aguardando worker, a tela mostra sem fingir que terminou.</p></div>
-<nav class="tabs"><button data-tab="crm" class="active" onclick="tab('crm',this)">CRM</button><button data-tab="leads" onclick="tab('leads',this)">Leads</button><button data-tab="jobs" onclick="tab('jobs',this)">Agentes</button><button data-tab="new" onclick="tab('new',this)">Nova loja</button></nav>
+<div class="hero"><span class="eyebrow"><i class="dot"></i> Fluxo automático ativo</span><h1>Escolha. Toque.<br><em>Agente cria.</em></h1><p class="muted">Sem escrever nicho, cidade ou filtro. Você só clica e acompanha o progresso.</p>
+<div class="stats"><div class="stat"><b id="statLeads">0</b><span>lojas no CRM</span></div><div class="stat"><b id="statJobs">0</b><span>agentes na fila</span></div><div class="stat"><b id="statDemos">0</b><span>demos prontos</span></div></div></div>
 
-<section id="tab-crm"><div id="leadsGrid" class="grid"></div></section>
-<section id="tab-leads" class="hidden"><div class="card"><h2>Buscar clientes</h2>
-<label>Nicho</label><input id="searchNiche" placeholder="moda, pizzaria, pet shop...">
-<label>Cidade</label><input id="searchCity" placeholder="Maranguape/CE">
-<label>Filtro</label><select id="searchFilter"><option value="sem_site">Sem site ou catálogo fraco</option><option value="todos">Todos</option></select>
-<button onclick="searchLeads()">Buscar com agente</button><p class="muted small">O job entra na fila. O worker Muse busca em fontes públicas, confere contato e devolve as lojas aqui.</p></div></section>
-<section id="tab-jobs" class="hidden"><div id="jobsGrid" class="grid"></div></section>
-<section id="tab-new" class="hidden"><div class="card"><h2>Nova loja</h2>
-<label>Nome</label><input id="newName"><label>Nicho</label><input id="newNiche"><label>Cidade</label><input id="newCity">
-<label>Instagram</label><input id="newIg" placeholder="@loja"><label>WhatsApp com DDD</label><input id="newWa" placeholder="5585...">
-<button onclick="addLead()">Salvar no CRM</button></div></section>
+<nav class="tabs" aria-label="Áreas"><button data-tab="crm" class="active" onclick="tab('crm',this)">CRM</button><button data-tab="leads" onclick="tab('leads',this)">Buscar</button><button data-tab="jobs" onclick="tab('jobs',this)">Agentes</button><button data-tab="new" onclick="tab('new',this)">Automático</button></nav>
+
+<section id="tab-crm" class="tabPage">
+ <div class="sectionHead"><div><h2>Suas lojas</h2><p>Filtre tocando. Abra a ficha e o resto anda sozinho.</p></div><span class="pill blue" id="crmCount"></span></div>
+ <div class="chips" id="statusFilters"></div><div id="leadsGrid" class="grid"></div>
+</section>
+
+<section id="tab-leads" class="tabPage hidden">
+ <div class="sectionHead"><div><h2>Buscar clientes</h2><p>Só tocar nas opções. Nada para escrever.</p></div><span class="pill">1 toque</span></div>
+ <div class="panel">
+  <h3>1. Qual nicho?</h3><div class="choiceGrid" id="nicheGrid"></div>
+  <h3 style="margin-top:22px">2. Onde?</h3><div class="chips" id="cityChips"></div>
+  <div class="chips" id="radiusChips"></div>
+  <h3 style="margin-top:14px">3. Que tipo de loja?</h3><div class="choiceGrid wide" id="filterGrid"></div>
+  <h3 style="margin-top:22px">4. Quantas?</h3><div class="chips" id="qtyChips"></div>
+  <div class="summary"><div><small>Busca pronta</small><b id="searchSummary"></b></div><span class="pill">Automático</span></div>
+  <button class="big gold" onclick="searchLeads()">Buscar leads agora</button>
+  <p class="muted small">O agente procura, confere fonte e devolve as lojas no CRM. Telefone sempre pede conferência antes do envio.</p>
+ </div>
+</section>
+
+<section id="tab-jobs" class="tabPage hidden">
+ <div class="sectionHead"><div><h2>Agentes trabalhando</h2><p>Progresso visual, sem fingir que terminou.</p></div><span class="pill blue">Ao vivo</span></div>
+ <div id="jobsGrid" class="grid"></div>
+</section>
+
+<section id="tab-new" class="tabPage hidden">
+ <div class="sectionHead"><div><h2>Modo automático</h2><p>Escolha um atalho e o agente começa.</p></div></div>
+ <div class="grid">
+  <article class="card"><span class="pill">Atalho</span><h3>Leads quentes perto de mim</h3><p class="muted">Moda, pizzaria e beleza em Maranguape/Maracanaú, sem site ou catálogo fraco.</p><button class="big" onclick="presetSearch('moda feminina','Maranguape/CE')">Começar agora</button></article>
+  <article class="card"><span class="pill blue">Atalho</span><h3>Pizzarias para demo</h3><p class="muted">Busca pizzarias e já usa Bom Trigo como referência de estilo.</p><button class="big" onclick="presetSearch('pizzaria','Maracanaú/CE')">Buscar pizzarias</button></article>
+  <article class="card"><span class="pill green">Atalho</span><h3>Beleza e bronze</h3><p class="muted">Salões, bronze e barbearias que vivem de agendamento no WhatsApp.</p><button class="big" onclick="presetSearch('salão/beleza','Fortaleza/CE')">Buscar beleza</button></article>
+ </div>
+ <details class="panel" style="margin-top:14px"><summary>Adicionar loja manualmente, só se precisar</summary>
+ <label>Nome</label><input id="newName" placeholder="Nome da loja"><label>Instagram</label><input id="newIg" placeholder="@loja"><label>WhatsApp com DDD</label><input id="newWa" placeholder="5585...">
+ <p class="muted small">Nicho e cidade usam as opções tocadas na aba Buscar.</p><button class="big secondary" onclick="addLead()">Salvar no CRM</button></details>
+</section>
+
 <section id="detail"></section>
 </section></main>
+<div class="bottomHint">Toque nas opções · agente faz o resto</div><div id="toast" class="toast" role="status"></div>
 <script>
 let S={leads:[],jobs:[],refs:[],projects:[],history:[]};
+let pick={niche:'pizzaria',city:'Maranguape/CE',radius:'20 km',filter:'sem_site',filterLabel:'Sem site',qty:10,status:'todas',style:'moderno',pages:new Set(['inicial','catálogo','sacola','checkout','painel'])};
+let openLeadId=null, autoRefTried=new Set();
 const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const ICONS={pizza:'M12 3a9 9 0 1 0 9 9M12 3v9l6-6M8 10h.01M15 15h.01M10 16h.01',burger:'M4 10a8 6 0 0 1 16 0H4Zm0 5h16M5 19h14',cup:'M6 4h12l-2 16H8L6 4Zm3 5h7',shirt:'M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3a4 4 0 0 1-8 0Z',shoe:'M3 17c5 0 7-1 9-4l2 2c2 1 4 1 7 1v3H3v-2Z',sofa:'M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5Z',paw:'M7 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM12 12c3 0 6 3 6 6H6c0-3 3-6 6-6Z',scissors:'M6 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm2-1 12-7M8 13l12 7',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2',gym:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',cross:'M12 4v16M4 12h16',bolt:'M13 2 4 14h6l-1 8 9-12h-6l1-8Z',bike:'M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 14l4-7h4l3 7M9 7h6',phone:'M7 3h10v18H7zM11 18h2',pill:'M10 4a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7l7-7Zm-3 3 7 7',flower:'M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',baby:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 11h.01M15 11h.01M9 15c1 1 5 1 6 0',cake:'M4 21h16M5 21v-6h14v6M5 15c2 2 4-2 7 0s5-2 7 0M12 11V7M12 4h.01',store:'M4 10v10h16V10M3 6l2-3h14l2 3c0 3-3 4-5 2-1 2-4 2-5 0-2 2-5 1-6-2Z'};
+const NICHES=[['pizzaria','Pizza + delivery','pizza'],['hamburgueria','Burger + combo','burger'],['açaí','Açaí + montar','cup'],['moda feminina','Catálogo fashion','shirt'],['moda masculina','Look + tamanho','shirt'],['calçados','Vitrine de pares','shoe'],['móveis','Catálogo da casa','sofa'],['pet shop','Banho + ração','paw'],['barbearia','Agendamento','scissors'],['salão/beleza','Serviços + agenda','spark'],['bronze','Agenda + pacotes','sun'],['academia','Planos + matrícula','gym'],['clínica/odonto','Consulta + agenda','cross'],['tatuagem','Portfólio + orçamento','bolt'],['motos','Estoque + troca','bike'],['iPhones/celulares','Estoque premium','phone'],['suplementos','Combo + entrega','pill'],['floricultura','Buquê + entrega','flower'],['bebê/enxoval','Enxoval completo','baby'],['confeitaria','Bolo sob encomenda','cake'],['restaurante','Cardápio completo','store']];
+const CITIES=['Maranguape/CE','Maracanaú/CE','Fortaleza/CE','Pacatuba/CE','Caucaia/CE','Horizonte/CE','Aquiraz/CE','Eusébio/CE','Brasil todo'];
+const FILTERS=[['sem_site','Sem site','Só Instagram/WhatsApp'],['site_fraco','Site fraco','Precisa melhorar'],['sem_catalogo','Sem catálogo','Produto solto no feed'],['so_instagram','Só Instagram','Sem página própria'],['precisa_whatsapp','Precisa WhatsApp','Pedido organizado']];
 async function api(path,opt={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.status);return d}
-async function boot(){const me=await api('/api/me');$('login').classList.toggle('hidden',me.authenticated);$('app').classList.toggle('hidden',!me.authenticated);if(me.authenticated)load()}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+async function boot(){const me=await api('/api/me');$('login').classList.toggle('hidden',me.authenticated);$('app').classList.toggle('hidden',!me.authenticated);if(me.authenticated){buildPickers();load()}}
 async function login(){try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('password').value})});boot()}catch(e){$('loginErr').textContent=e.message}}
 async function logout(){await api('/api/logout',{method:'POST',body:'{}'});boot()}
-function tab(name,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['crm','leads','jobs','new'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==name))}
-async function load(){S=await api('/api/state');render()}
-function statusLabel(s){return {nova:'Nova',abordada:'Abordada',demo_pronto:'Demo pronto',demo_enviado:'Demo enviado',criando_site:'Criando site',fechada:'Fechada',perdida:'Perdida'}[s]||s}
-function render(){
- $('leadsGrid').innerHTML=S.leads.map(l=>`<article class="card"><span class="pill">${esc(statusLabel(l.status))}</span><h3>${esc(l.name)}</h3>
- <p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}</p>
- <p class="small">${esc(l.notes||'')}</p><p class="small"><b>Próximo toque:</b> ${esc(l.next_touch||'—')}</p>
- <button onclick="detail(${l.id})">Abrir ficha</button></article>`).join('');
- $('jobsGrid').innerHTML=S.jobs.length?S.jobs.map(j=>`<article class="card"><span class="pill">${esc(j.status)}</span><h3>${esc(j.type)}</h3>
- <p class="muted small">${j.status==='pending'?'Aguardando worker Muse pegar o job.':j.status==='processing'?'Worker trabalhando agora.':j.status==='done'?'Concluído e aplicado no SaaS.':'Erro: '+esc(j.error)}</p></article>`).join(''):'<div class="card">Nenhum job ainda.</div>';
+function tab(name,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabPage').forEach(x=>x.classList.add('hidden'));const page=$('tab-'+name);page.classList.remove('hidden');page.style.animation='none';requestAnimationFrame(()=>page.style.animation='rise .4s both');window.scrollTo({top:0,behavior:'smooth'})}
+function goTab(name){tab(name,document.querySelector(`[data-tab="${name}"]`))}
+async function load(){S=await api('/api/state');render();if(openLeadId)detail(openLeadId,false)}
+function statusLabel(s){return {nova:'Nova',abordada:'Abordada',demo_pronto:'Demo pronto',demo_enviado:'Demo enviado',criando_site:'Criando site',respondeu:'Respondeu',fechada:'Fechada',perdida:'Perdida'}[s]||s}
+function buildPickers(){
+ $('nicheGrid').innerHTML=NICHES.map(([n,sub,i])=>`<button class="choice ${pick.niche===n?'selected':''}" onclick="choose('niche','${n}')">${icon(ICONS[i])}<b>${n}</b><span>${sub}</span></button>`).join('');
+ $('cityChips').innerHTML=CITIES.map(c=>`<button class="chip ${pick.city===c?'selected':''}" onclick="choose('city','${c}')">${c}</button>`).join('');
+ $('radiusChips').innerHTML=['5 km','10 km','20 km','40 km'].map(r=>`<button class="chip ${pick.radius===r?'selected':''}" onclick="choose('radius','${r}')">Raio ${r}</button>`).join('');
+ $('filterGrid').innerHTML=FILTERS.map(([v,l,sub])=>`<button class="choice ${pick.filter===v?'selected':''}" onclick="chooseFilter('${v}','${l}')"><b>${l}</b><span>${sub}</span></button>`).join('');
+ $('qtyChips').innerHTML=[5,10,20].map(q=>`<button class="chip ${pick.qty===q?'selected':''}" onclick="choose('qty',${q})">${q} leads</button>`).join('');
+ $('searchSummary').textContent=`${pick.qty} ${pick.niche} · ${pick.city} · ${pick.radius} · ${pick.filterLabel}`;
 }
-function detail(id){
- const l=S.leads.find(x=>x.id===id), refs=S.refs.filter(r=>r.lead_id===id), projects=S.projects.filter(p=>p.lead_id===id), hist=S.history.filter(h=>h.lead_id===id);
+function choose(k,v){pick[k]=v;buildPickers()}
+function chooseFilter(v,l){pick.filter=v;pick.filterLabel=l;buildPickers()}
+function render(){
+ $('statLeads').textContent=S.leads.length;$('statJobs').textContent=S.jobs.filter(j=>['pending','processing'].includes(j.status)).length;$('statDemos').textContent=S.projects.filter(p=>p.preview_url||p.has_html).length;
+ const statuses=['todas','nova','abordada','demo_pronto','demo_enviado','criando_site','respondeu','fechada'];
+ $('statusFilters').innerHTML=statuses.map(s=>`<button class="chip ${pick.status===s?'selected':''}" onclick="pick.status='${s}';render()">${s==='todas'?'Todas':statusLabel(s)}</button>`).join('');
+ const leads=S.leads.filter(l=>pick.status==='todas'||l.status===pick.status);
+ $('crmCount').textContent=leads.length+' lojas';
+ $('leadsGrid').innerHTML=leads.length?leads.map((l,i)=>`<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${l.status==='demo_pronto'?'green':l.status==='criando_site'?'blue':''}">${esc(statusLabel(l.status))}</span><h3>${esc(l.name)}</h3><p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}</p><p class="small">${esc(l.notes||'')}</p><p class="small"><b>Próximo toque:</b> ${esc(l.next_touch||'a definir tocando')}</p><button class="big" onclick="detail(${l.id})">Abrir e automatizar</button></article>`).join(''):'<div class="card">Nenhuma loja neste filtro. Toque em Buscar e deixe o agente trazer.</div>';
+ const jobName={lead_search:'Buscar leads',enrich_lead:'Levantar dados da loja',find_references:'Pesquisar referências',create_site:'Criar site do zero'};
+ const pct={pending:22,processing:68,done:100,error:100};
+ $('jobsGrid').innerHTML=S.jobs.length?S.jobs.map((j,i)=>`<article class="card" style="animation-delay:${Math.min(i*45,360)}ms"><span class="pill ${j.status==='done'?'green':j.status==='error'?'red':'blue'}">${j.status==='pending'?'Na fila':j.status==='processing'?'Trabalhando':j.status==='done'?'Pronto':'Erro'}</span><h3>${esc(jobName[j.type]||j.type)}</h3><div class="progress ${['pending','processing'].includes(j.status)?'live':''}"><i style="width:${pct[j.status]||20}%"></i></div><p class="muted small">${j.status==='pending'?'Aguardando worker pegar. A tela atualiza sozinha.':j.status==='processing'?'Agente executando agora.':j.status==='done'?'Resultado aplicado no CRM.':'Erro: '+esc(j.error)}</p></article>`).join(''):'<div class="card">Nenhum agente ainda. Toque em Buscar e comece.</div>';
+}
+function datePlus(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function detail(id,scroll=true){
+ openLeadId=id;
+ const l=S.leads.find(x=>x.id===id);if(!l)return;
+ const refs=S.refs.filter(r=>r.lead_id===id), projects=S.projects.filter(p=>p.lead_id===id), hist=S.history.filter(h=>h.lead_id===id);
  const project=projects[0], link=project?.preview_url||'';
  const msg=`Boa tarde! Aqui é da Vitrine Digital. Preparei um modelo demonstrativo de site para a ${l.name}, sem compromisso e sem custo para ver. ${link?'Olha como ficaria: '+link:'Posso te enviar o modelo para você ver como ficaria?'}`;
  const wa=l.whatsapp?`https://wa.me/${String(l.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`:'';
- $('detail').innerHTML=`<div class="card" style="margin-top:16px"><span class="pill">${esc(statusLabel(l.status))}</span><h2>${esc(l.name)}</h2>
- <div class="warn"><b>Confira o WhatsApp antes de enviar.</b> Número errado já queimou abordagem antes.</div>
- <p><b>Nicho/cidade:</b> ${esc(l.niche)} · ${esc(l.city)}<br><b>Instagram:</b> ${esc(l.instagram||'a confirmar')}<br>
- <b>WhatsApp:</b> ${esc(l.whatsapp||'a confirmar')}<br><b>Endereço:</b> ${esc(l.address||'a confirmar')}<br>
- <b>Horário:</b> ${esc(l.hours||'a confirmar')}<br><b>Avaliação:</b> ${esc(l.rating||'a confirmar')}<br>
- <b>Produtos:</b> ${esc(l.products||'a levantar')}<br><b>Cores:</b> ${esc(l.colors||'a levantar')}<br><b>Site atual:</b> ${esc(l.website||'sem site aparente')}</p>
- <div class="row"><button onclick="job('enrich_lead',${id},{})">Levantar tudo da loja</button>
- <button onclick="job('find_references',${id},{niche:'${esc(l.niche)}'})">Pesquisar até 5 referências</button></div>
- <h3>Referências</h3>${refs.length?refs.map(r=>`<div class="card"><b>${esc(r.title)}</b><p class="muted small">${esc(r.notes)}</p>
- ${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>`:''}
- <button onclick="chooseRef(${r.id})">Escolher esta e criar</button></div>`).join(''):'<p class="muted">Nenhuma referência ainda. Peça a pesquisa do agente.</p>'}
- <h3>Site criado</h3>${project?`<p class="status">${esc(project.status)}</p>
- ${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p>`:'<p class="muted">Aguardando worker devolver o link de prévia.</p>'}
- <label>Plano B: colar link Base44</label><input id="previewUrl" placeholder="https://loja.base44.app">
- <div class="row"><button class="secondary" onclick="savePreview(${project.id})">Salvar link</button>
- ${project.has_html?`<a class="btn secondary" href="/api/projects/${project.id}/download">Baixar HTML</a>`:''}</div>`:'<p class="muted">Escolha uma referência para criar.</p>'}
- <h3>Enviar para a loja</h3><textarea rows="4" readonly>${esc(msg)}</textarea>
- ${wa?`<a class="btn whats" target="_blank" rel="noopener" href="${wa}" onclick="markSent(${id})">Enviar para o WhatsApp da loja</a>`:'<p class="muted">WhatsApp não confirmado nesta ficha.</p>'}
- <h3>Histórico</h3>${hist.map(h=>`<p class="small">• ${esc(h.text)}</p>`).join('')||'<p class="muted">Sem histórico.</p>'}
- </div>`;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+ const styles=['moderno','clean','luxuoso','colorido','minimalista'];
+ const pages=['inicial','catálogo','produto','sacola','checkout','sobre','painel'];
+ const statuses=['nova','abordada','respondeu','demo_pronto','demo_enviado','fechada','perdida'];
+ const touches=[['Hoje',0],['Amanhã',1],['3 dias',3],['7 dias',7]];
+ const quickNotes=['Respondeu bem','Pediu preço','Vai pensar','Não gostou das cores','Quer ajustar visual','Chamar fora do pico'];
+ $('detail').innerHTML=`<div class="panel" style="margin-top:16px"><span class="pill">${esc(statusLabel(l.status))}</span><h2 style="margin-top:10px">${esc(l.name)}</h2>
+ <div class="warn"><b>Confira o WhatsApp antes de enviar.</b> O botão já monta a mensagem, mas número errado queima a abordagem.</div>
+ <p class="meta"><b>Nicho/cidade:</b> ${esc(l.niche)} · ${esc(l.city)}<br><b>Instagram:</b> ${esc(l.instagram||'a confirmar')}<br><b>WhatsApp:</b> ${esc(l.whatsapp||'a confirmar')}<br><b>Endereço:</b> ${esc(l.address||'agente levanta')}<br><b>Horário:</b> ${esc(l.hours||'agente levanta')}<br><b>Avaliação:</b> ${esc(l.rating||'agente levanta')}<br><b>Produtos:</b> ${esc(l.products||'agente levanta')}<br><b>Cores:</b> ${esc(l.colors||'agente levanta')}<br><b>Site atual:</b> ${esc(l.website||'sem site aparente')}</p>
+ <div class="row"><button onclick="job('enrich_lead',${id},{auto:true})">Levantar tudo da loja</button><button class="secondary" onclick="job('find_references',${id},{niche:'${esc(l.niche)}',auto:true})">Buscar referências</button></div>
+ <h3 style="margin-top:22px">Status com 1 toque</h3><div class="chips">${statuses.map(s=>`<button class="chip ${l.status===s?'selected':''}" onclick="quickUpdate(${id},{status:'${s}'})">${statusLabel(s)}</button>`).join('')}</div>
+ <h3>Próximo toque automático</h3><div class="chips">${touches.map(([label,d])=>`<button class="chip ${l.next_touch===datePlus(d)?'selected':''}" onclick="quickUpdate(${id},{next_touch:'${datePlus(d)}'})">${label}</button>`).join('')}</div>
+ <h3>Nota rápida</h3><div class="chips">${quickNotes.map(n=>`<button class="chip" onclick="quickNote(${id},'${n}')">${n}</button>`).join('')}</div>
+ <h3 style="margin-top:22px">Estilo do demo</h3><div class="chips">${styles.map(s=>`<button class="chip ${pick.style===s?'selected':''}" onclick="pick.style='${s}';detail(${id},false)">${s}</button>`).join('')}</div>
+ <h3>Páginas inclusas</h3><div class="chips">${pages.map(p=>`<button class="chip ${pick.pages.has(p)?'selected':''}" onclick="togglePage('${p}',${id})">${p}</button>`).join('')}</div>
+ <h3 style="margin-top:22px">Referências para escolher</h3>
+ ${refs.length?refs.map(r=>`<div class="refCard"><span class="pill blue">${esc(r.niche||l.niche)}</span><h3>${esc(r.title)}</h3><p class="muted small">${esc(r.notes||'Estrutura e visual como referência. Dados trocados pelos reais da loja.')}</p>${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Ver referência</a></p>`:''}<button class="big gold" onclick="chooseRef(${r.id})">Escolher esta e criar</button></div>`).join(''):'<div class="progress live"><i style="width:45%"></i></div><p class="muted">Agente buscando até 5 referências bonitas do nicho. A tela atualiza sozinha.</p>'}
+ <h3 style="margin-top:22px">Site criado</h3>${project?`<span class="pill ${project.status==='pronto'?'green':'blue'}">${esc(project.status)}</span><div class="progress ${project.status==='pronto'?'':'live'}"><i style="width:${project.status==='pronto'?100:68}%"></i></div>${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p>`:'<p class="muted">Agente criando do zero. Quando terminar, o link aparece aqui.</p>'}<details><summary>Plano B: colar link Base44</summary><input id="previewUrl" placeholder="https://loja.base44.app"><div class="row"><button class="secondary" onclick="savePreview(${project.id})">Salvar link</button>${project.has_html?`<a class="btn secondary" href="/api/projects/${project.id}/download">Baixar HTML</a>`:''}</div></details>`:'<p class="muted">Escolha uma referência acima. O agente cria sem template pronto.</p>'}
+ <h3 style="margin-top:22px">Enviar sem escrever nada</h3><div class="card" style="box-shadow:none"><p class="small">${esc(msg)}</p></div>
+ ${wa?`<a class="btn whats big" target="_blank" rel="noopener" href="${wa}" onclick="markSent(${id})">Enviar para o WhatsApp da loja</a>`:'<p class="muted">WhatsApp não confirmado. Toque em “Levantar tudo da loja”.</p>'}
+ <h3 style="margin-top:22px">Histórico</h3>${hist.map(h=>`<p class="small">• ${esc(h.text)}</p>`).join('')||'<p class="muted">Sem histórico.</p>'}
+ </div>`;
+ if(scroll) $('detail').scrollIntoView({behavior:'smooth',block:'start'});
+ const hasRefJob=S.jobs.some(j=>j.lead_id===id&&j.type==='find_references'&&['pending','processing'].includes(j.status));
+ if(!refs.length&&!hasRefJob&&!autoRefTried.has(id)){autoRefTried.add(id);job('find_references',id,{niche:l.niche,auto:true},true)}
 }
-async function job(type,lead_id,payload){await api('/api/jobs',{method:'POST',body:JSON.stringify({type,lead_id,payload})});await load();alert('Job criado. Aguardando worker Muse.');detail(lead_id)}
-async function searchLeads(){await api('/api/jobs',{method:'POST',body:JSON.stringify({type:'lead_search',payload:{niche:$('searchNiche').value,city:$('searchCity').value,filter:$('searchFilter').value}})});await load();alert('Busca na fila do agente.')}
-async function addLead(){await api('/api/leads',{method:'POST',body:JSON.stringify({name:$('newName').value,niche:$('newNiche').value,city:$('newCity').value,instagram:$('newIg').value,whatsapp:$('newWa').value,status:'nova'})});await load();alert('Loja salva no CRM.')}
-async function chooseRef(id){const d=await api(`/api/refs/${id}/choose`,{method:'POST',body:'{}'});await load();alert('Criação do site entrou na fila do agente.')}
-async function savePreview(id){await api(`/api/projects/${id}/preview`,{method:'POST',body:JSON.stringify({preview_url:$('previewUrl').value})});await load();alert('Link salvo.')}
-async function markSent(id){await api(`/api/leads/${id}/whatsapp-sent`,{method:'POST',body:'{}'});setTimeout(load,500)}
+function togglePage(p,id){pick.pages.has(p)?pick.pages.delete(p):pick.pages.add(p);detail(id,false)}
+async function quickUpdate(id,data){await api(`/api/leads/${id}/update`,{method:'POST',body:JSON.stringify(data)});toast('Atualizado');await load()}
+async function quickNote(id,text){await api(`/api/leads/${id}/history`,{method:'POST',body:JSON.stringify({text})});toast('Nota salva');await load()}
+async function job(type,lead_id,payload,silent=false){await api('/api/jobs',{method:'POST',body:JSON.stringify({type,lead_id,payload})});if(!silent)toast('Agente acionado');await load()}
+async function searchLeads(){await api('/api/jobs',{method:'POST',body:JSON.stringify({type:'lead_search',payload:{niche:pick.niche,city:pick.city,radius:pick.radius,filter:pick.filter,quantity:pick.qty,auto:true}})});toast('Busca iniciada pelo agente');await load();goTab('jobs')}
+async function presetSearch(niche,city){pick.niche=niche;pick.city=city;pick.filter='sem_site';pick.filterLabel='Sem site';pick.qty=10;buildPickers();await searchLeads()}
+async function addLead(){if(!$('newName').value.trim()){toast('Nome é o único campo necessário');return}await api('/api/leads',{method:'POST',body:JSON.stringify({name:$('newName').value,niche:pick.niche,city:pick.city,instagram:$('newIg').value,whatsapp:$('newWa').value,status:'nova'})});toast('Loja salva no CRM');await load();goTab('crm')}
+async function chooseRef(id){await api(`/api/refs/${id}/choose`,{method:'POST',body:JSON.stringify({style:pick.style,pages:[...pick.pages],auto:true})});toast('Criando demo do zero');await load()}
+async function savePreview(id){await api(`/api/projects/${id}/preview`,{method:'POST',body:JSON.stringify({preview_url:$('previewUrl').value})});toast('Link salvo');await load()}
+async function markSent(id){await api(`/api/leads/${id}/whatsapp-sent`,{method:'POST',body:'{}'});toast('Marcado como enviado · toque em 3 dias');setTimeout(load,500)}
 boot();setInterval(()=>{if(!$('app').classList.contains('hidden'))load().catch(()=>{})},8000);
 </script></body></html>
