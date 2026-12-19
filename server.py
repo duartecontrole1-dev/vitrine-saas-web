@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Vitrine SaaS hospedável — Python stdlib + SQLite, pronto para Render free."""
-import hashlib, hmac, html, json, os, secrets, sqlite3, time
+import hashlib, hmac, html, json, os, secrets, sqlite3, time, unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http.cookies import SimpleCookie
 from pathlib import Path
@@ -30,8 +30,58 @@ SEED = [
 
 def db():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    c = sqlite3.connect(DB_PATH); c.row_factory = sqlite3.Row
-    c.execute("PRAGMA journal_mode=WAL"); return c
+    c = sqlite3.connect(DB_PATH, timeout=5); c.row_factory = sqlite3.Row
+    c.execute("PRAGMA synchronous=NORMAL"); c.execute("PRAGMA temp_store=MEMORY")
+    return c
+
+def norm(v):
+    v=unicodedata.normalize("NFKD",str(v or "").strip().lower())
+    return "".join(ch for ch in v if not unicodedata.combining(ch))
+
+def search_key(payload):
+    return "|".join(norm(payload.get(k,"")) for k in ("niche","city","radius","filter"))
+
+def public_lead(r):
+    d=dict(r); return {k:d.get(k,"") for k in ("id","name","niche","city","instagram","whatsapp","address","hours","rating","website","status","notes","source","created_at","updated_at")}
+
+def cached_search(c,payload):
+    key=search_key(payload)
+    row=c.execute("SELECT * FROM search_cache WHERE cache_key=?",(key,)).fetchone()
+    if row:
+        try: leads=json.loads(row["leads"] or "[]")
+        except Exception: leads=[]
+        if leads: return {"key":key,"leads":leads,"cached_at":row["updated_at"],"source":"cache da busca"}
+    # Resultado real já salvo no CRM entra na hora, sem inventar loja.
+    niche,city=norm(payload.get("niche")),norm(payload.get("city"))
+    found=[]
+    for r in c.execute("SELECT * FROM leads ORDER BY updated_at DESC LIMIT 200"):
+        if niche and niche not in norm(r["niche"]) and norm(r["niche"]) not in niche: continue
+        if city and city not in ("brasil todo",) and norm(r["city"]) != city: continue
+        found.append(public_lead(r))
+        if len(found)>=int(payload.get("quantity") or 10): break
+    return {"key":key,"leads":found,"cached_at":now() if found else 0,"source":"já salvo no CRM" if found else ""}
+
+def save_search_cache(c,payload,leads):
+    if not leads: return
+    c.execute("""INSERT INTO search_cache(cache_key,payload,leads,updated_at) VALUES(?,?,?,?)
+      ON CONFLICT(cache_key) DO UPDATE SET payload=excluded.payload,leads=excluded.leads,updated_at=excluded.updated_at""",
+      (search_key(payload),json.dumps(payload,ensure_ascii=False),json.dumps(leads[:30],ensure_ascii=False),now()))
+
+def insert_found_lead(c,item,payload):
+    name=str(item.get("name","")).strip()
+    if not name: return None
+    ig=norm(item.get("instagram")); wa=''.join(ch for ch in str(item.get("whatsapp","")) if ch.isdigit())
+    for r in c.execute("SELECT * FROM leads WHERE lower(name)=lower(?) OR (?<>'' AND lower(instagram)=?) LIMIT 20",(name,ig,ig)):
+        rwa=''.join(ch for ch in str(r["whatsapp"] or "") if ch.isdigit())
+        if norm(r["name"])==norm(name) or (ig and norm(r["instagram"])==ig) or (wa and rwa==wa):
+            return public_lead(r)
+    cur=c.execute("""INSERT INTO leads(name,niche,city,instagram,whatsapp,address,hours,rating,products,colors,website,status,notes,source,created_at,updated_at)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,'nova',?,?,?,?)""",
+      (name,item.get("niche",payload.get("niche","")),item.get("city",payload.get("city","")),item.get("instagram",""),item.get("whatsapp",""),
+       item.get("address",""),item.get("hours",""),item.get("rating",""),item.get("products",""),item.get("colors",""),
+       item.get("website",""),item.get("notes",""),item.get("source","worker Muse"),now(),now()))
+    c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(cur.lastrowid,"Encontrada pelo agente de leads. Conferir WhatsApp antes de enviar.",now()))
+    return public_lead(c.execute("SELECT * FROM leads WHERE id=?",(cur.lastrowid,)).fetchone())
 
 def init():
     with db() as c:
@@ -46,7 +96,15 @@ def init():
         CREATE TABLE IF NOT EXISTS refs(id INTEGER PRIMARY KEY, lead_id INTEGER, title TEXT, url TEXT, niche TEXT, notes TEXT DEFAULT '', created_at INTEGER);
         CREATE TABLE IF NOT EXISTS projects(id INTEGER PRIMARY KEY, lead_id INTEGER, reference_id INTEGER, status TEXT DEFAULT 'criando',
           preview_url TEXT DEFAULT '', html TEXT DEFAULT '', created_at INTEGER, updated_at INTEGER);
+        CREATE TABLE IF NOT EXISTS search_cache(cache_key TEXT PRIMARY KEY, payload TEXT, leads TEXT, updated_at INTEGER);
         """)
+        cols={r[1] for r in c.execute("PRAGMA table_info(jobs)")}
+        for col,ddl in [("priority","INTEGER DEFAULT 0"),("stage","TEXT DEFAULT 'na_fila'"),("progress","INTEGER DEFAULT 5"),("cache_key","TEXT DEFAULT ''")]:
+            if col not in cols: c.execute(f"ALTER TABLE jobs ADD COLUMN {col} {ddl}")
+        c.execute("CREATE INDEX IF NOT EXISTS idx_jobs_queue ON jobs(status,priority DESC,id)")
+        c.execute("CREATE INDEX IF NOT EXISTS idx_leads_niche_city ON leads(niche,city,updated_at DESC)")
+        c.execute("CREATE INDEX IF NOT EXISTS idx_history_lead ON history(lead_id,id DESC)")
+        c.execute("PRAGMA journal_mode=WAL")
         if c.execute("SELECT COUNT(*) FROM leads").fetchone()[0] == 0:
             now = int(time.time())
             for name,niche,city,ig,wa,status,notes,touch in SEED:
@@ -102,19 +160,26 @@ class H(BaseHTTPRequestHandler):
             if not self.worker_ok(): return self.send_json({"error":"worker token inválido ou não configurado"},401)
             if p=="/api/worker/next":
                 with db() as c:
-                    job=c.execute("SELECT * FROM jobs WHERE status='pending' ORDER BY id LIMIT 1").fetchone()
+                    job=c.execute("SELECT * FROM jobs WHERE status='pending' ORDER BY priority DESC,id LIMIT 1").fetchone()
                     if not job: return self.send_json({"job":None})
-                    c.execute("UPDATE jobs SET status='processing',updated_at=? WHERE id=?",(now(),job["id"]))
-                    d=dict(job); d["status"]="processing"; d["payload"]=json.loads(d["payload"] or "{}")
+                    c.execute("UPDATE jobs SET status='processing',stage='buscando',progress=25,updated_at=? WHERE id=?",(now(),job["id"]))
+                    d=dict(job); d.update(status="processing",stage="buscando",progress=25); d["payload"]=json.loads(d["payload"] or "{}")
                     if d.get("lead_id"):
                         lead=c.execute("SELECT * FROM leads WHERE id=?",(d["lead_id"],)).fetchone()
                         d["lead"]=dict(lead) if lead else None
                     return self.send_json({"job":d})
         if not self.require(): return
         with db() as c:
+            if p=="/api/poll":
+                q=parse_qs(u.query); since=int((q.get("since") or [0])[0] or 0)
+                jobs=rows(c,"SELECT id,type,lead_id,status,stage,progress,error,created_at,updated_at FROM jobs ORDER BY id DESC LIMIT 20")
+                fresh=[public_lead(r) for r in c.execute("SELECT * FROM leads WHERE updated_at>=? ORDER BY updated_at DESC LIMIT 30",(since,))]
+                return self.send_json({"server_time":now(),"jobs":jobs,"fresh_leads":fresh,
+                    "counts":{"leads":c.execute("SELECT COUNT(*) FROM leads").fetchone()[0],
+                              "active_jobs":sum(1 for j in jobs if j["status"] in ("pending","processing"))}})
             if p=="/api/state":
-                return self.send_json({"leads":rows(c,"SELECT * FROM leads ORDER BY updated_at DESC"),
-                    "jobs":rows(c,"SELECT * FROM jobs ORDER BY id DESC LIMIT 50"),
+                return self.send_json({"server_time":now(),"leads":rows(c,"SELECT * FROM leads ORDER BY updated_at DESC"),
+                    "jobs":rows(c,"SELECT id,type,lead_id,payload,status,stage,progress,error,created_at,updated_at FROM jobs ORDER BY id DESC LIMIT 50"),
                     "refs":rows(c,"SELECT * FROM refs ORDER BY id DESC"),
                     "projects":rows(c,"SELECT id,lead_id,reference_id,status,preview_url,created_at,updated_at,(html<>'') AS has_html FROM projects ORDER BY id DESC"),
                     "history":rows(c,"SELECT * FROM history ORDER BY id DESC LIMIT 100")})
@@ -141,6 +206,7 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/api/worker/"):
             if not self.worker_ok(): return self.send_json({"error":"worker token inválido ou não configurado"},401)
             if p=="/api/worker/complete": return self.worker_complete(data)
+            if p=="/api/worker/progress": return self.worker_progress(data)
         if not self.require(): return
         with db() as c:
             if p=="/api/leads":
@@ -165,8 +231,15 @@ class H(BaseHTTPRequestHandler):
                 typ=str(data.get("type","")); lead_id=data.get("lead_id")
                 if typ not in {"lead_search","enrich_lead","find_references","create_site"}: return self.send_json({"error":"tipo inválido"},400)
                 payload=data.get("payload") or {}
-                # referência fixa pizzaria entra sem esperar worker
-                cur=c.execute("INSERT INTO jobs(type,lead_id,payload,created_at,updated_at) VALUES(?,?,?,?,?)",(typ,lead_id,json.dumps(payload,ensure_ascii=False),now(),now()))
+                cache={"key":"","leads":[],"cached_at":0,"source":""}; priority=10
+                if typ=="lead_search":
+                    priority=100; cache=cached_search(c,payload)
+                    active=c.execute("SELECT * FROM jobs WHERE type='lead_search' AND cache_key=? AND status IN ('pending','processing') ORDER BY id DESC LIMIT 1",(cache["key"],)).fetchone()
+                    if active:
+                        return self.send_json({"ok":True,"id":active["id"],"status":active["status"],"stage":active["stage"],"progress":active["progress"],
+                            "created_at":active["created_at"],"deduplicated":True,"cached_leads":cache["leads"],"cache_source":cache["source"],"cached_at":cache["cached_at"]})
+                cur=c.execute("INSERT INTO jobs(type,lead_id,payload,priority,stage,progress,cache_key,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                    (typ,lead_id,json.dumps(payload,ensure_ascii=False),priority,"na_fila",8,cache["key"],now(),now()))
                 if typ=="find_references" and lead_id:
                     lead=c.execute("SELECT * FROM leads WHERE id=?",(lead_id,)).fetchone()
                     if lead and "pizza" in (lead["niche"] or "").lower():
@@ -175,13 +248,14 @@ class H(BaseHTTPRequestHandler):
                             c.execute("INSERT INTO refs(lead_id,title,url,niche,notes,created_at) VALUES(?,?,?,?,?,?)",
                               (lead_id,"Bom Trigo — referência pizzaria","https://bom-trigo-delivery.base44.app","pizzaria","Referência fixa aprovada pelo Kaleb.",now()))
                 if lead_id: c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(lead_id,f"Job criado: {typ}. Aguardando worker Muse.",now()))
-                return self.send_json({"ok":True,"id":cur.lastrowid,"status":"pending"})
+                return self.send_json({"ok":True,"id":cur.lastrowid,"status":"pending","stage":"na_fila","progress":8,"created_at":now(),
+                    "cached_leads":cache["leads"],"cache_source":cache["source"],"cached_at":cache["cached_at"]})
             if p.startswith("/api/refs/") and p.endswith("/choose"):
                 rid=int(p.split("/")[3]); ref=c.execute("SELECT * FROM refs WHERE id=?",(rid,)).fetchone()
                 if not ref: return self.send_json({"error":"referência não encontrada"},404)
                 cur=c.execute("INSERT INTO projects(lead_id,reference_id,created_at,updated_at) VALUES(?,?,?,?)",(ref["lead_id"],rid,now(),now()))
                 payload={"project_id":cur.lastrowid,"reference":dict(ref),"style":str(data.get("style","moderno")),"pages":data.get("pages") or ["inicial","catálogo","sacola","checkout","painel"],"instruction":"Extrair design system da referência e criar site sob medida do zero com dados reais da loja, mobile-first, páginas próprias, sacola/checkout WhatsApp e painel demonstrativo. Não copiar texto, foto, preço, telefone, marca ou dados da referência."}
-                job=c.execute("INSERT INTO jobs(type,lead_id,payload,created_at,updated_at) VALUES('create_site',?,?,?,?)",(ref["lead_id"],json.dumps(payload,ensure_ascii=False),now(),now()))
+                job=c.execute("INSERT INTO jobs(type,lead_id,payload,priority,stage,progress,created_at,updated_at) VALUES('create_site',?,?,50,'na_fila',8,?,?)",(ref["lead_id"],json.dumps(payload,ensure_ascii=False),now(),now()))
                 c.execute("UPDATE leads SET status='criando_site',updated_at=? WHERE id=?",(now(),ref["lead_id"]))
                 c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(ref["lead_id"],f"Referência escolhida: {ref['title']}. Criação do site na fila.",now()))
                 return self.send_json({"ok":True,"project_id":cur.lastrowid,"job_id":job.lastrowid})
@@ -197,23 +271,36 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json({"ok":True,"next_touch":touch})
         return self.send_json({"error":"não encontrado"},404)
 
+    def worker_progress(self,data):
+        jid=data.get("id"); stage=str(data.get("stage","buscando"))[:40]
+        progress=max(5,min(95,int(data.get("progress") or 45)))
+        with db() as c:
+            job=c.execute("SELECT * FROM jobs WHERE id=?",(jid,)).fetchone()
+            if not job: return self.send_json({"error":"job não encontrado"},404)
+            payload=json.loads(job["payload"] or "{}"); partial=[]
+            if job["type"]=="lead_search":
+                for item in (data.get("partial_leads") or [])[:30]:
+                    lead=insert_found_lead(c,item,payload)
+                    if lead: partial.append(lead)
+                if partial: save_search_cache(c,payload,partial)
+            c.execute("UPDATE jobs SET status='processing',stage=?,progress=?,updated_at=? WHERE id=?",(stage,progress,now(),jid))
+        return self.send_json({"ok":True,"stage":stage,"progress":progress,"partial_leads":partial})
+
     def worker_complete(self,data):
         jid=data.get("id"); status=data.get("status"); result=data.get("result") or {}
         if status not in {"done","error"}: return self.send_json({"error":"status inválido"},400)
         with db() as c:
             job=c.execute("SELECT * FROM jobs WHERE id=?",(jid,)).fetchone()
             if not job: return self.send_json({"error":"job não encontrado"},404)
-            c.execute("UPDATE jobs SET status=?,result=?,error=?,updated_at=? WHERE id=?",
-                (status,json.dumps(result,ensure_ascii=False),str(data.get("error","")),now(),jid))
+            c.execute("UPDATE jobs SET status=?,stage=?,progress=?,result=?,error=?,updated_at=? WHERE id=?",
+                (status,"pronto" if status=="done" else "erro",100 if status=="done" else 100,json.dumps(result,ensure_ascii=False),str(data.get("error","")),now(),jid))
             if status=="done":
                 if job["type"]=="lead_search":
+                    payload=json.loads(job["payload"] or "{}"); found=[]
                     for item in (result.get("leads") or [])[:30]:
-                        cur=c.execute("""INSERT INTO leads(name,niche,city,instagram,whatsapp,address,hours,rating,products,colors,website,status,notes,source,created_at,updated_at)
-                          VALUES(?,?,?,?,?,?,?,?,?,?,?,'nova',?,?,?,?)""",
-                          (item.get("name",""),item.get("niche",""),item.get("city",""),item.get("instagram",""),item.get("whatsapp",""),
-                           item.get("address",""),item.get("hours",""),item.get("rating",""),item.get("products",""),item.get("colors",""),
-                           item.get("website",""),item.get("notes",""),item.get("source","worker Muse"),now(),now()))
-                        c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(cur.lastrowid,"Encontrada pelo agente de leads. Conferir WhatsApp antes de enviar.",now()))
+                        lead=insert_found_lead(c,item,payload)
+                        if lead: found.append(lead)
+                    save_search_cache(c,payload,found)
                 elif job["type"]=="enrich_lead" and job["lead_id"]:
                     allowed=["instagram","whatsapp","address","hours","rating","products","colors","website","notes"]
                     sets={k:str(result[k]) for k in allowed if result.get(k)}
