@@ -180,7 +180,7 @@ class H(BaseHTTPRequestHandler):
                 rid=int(p.split("/")[3]); ref=c.execute("SELECT * FROM refs WHERE id=?",(rid,)).fetchone()
                 if not ref: return self.send_json({"error":"referência não encontrada"},404)
                 cur=c.execute("INSERT INTO projects(lead_id,reference_id,created_at,updated_at) VALUES(?,?,?,?)",(ref["lead_id"],rid,now(),now()))
-                payload={"project_id":cur.lastrowid,"reference":dict(ref),"instruction":"Criar site sob medida com dados reais da loja, mobile-first, páginas próprias, sacola/checkout WhatsApp e painel demonstrativo. Não copiar dados da referência."}
+                payload={"project_id":cur.lastrowid,"reference":dict(ref),"style":str(data.get("style","moderno")),"pages":data.get("pages") or ["inicial","catálogo","sacola","checkout","painel"],"instruction":"Extrair design system da referência e criar site sob medida do zero com dados reais da loja, mobile-first, páginas próprias, sacola/checkout WhatsApp e painel demonstrativo. Não copiar texto, foto, preço, telefone, marca ou dados da referência."}
                 job=c.execute("INSERT INTO jobs(type,lead_id,payload,created_at,updated_at) VALUES('create_site',?,?,?,?)",(ref["lead_id"],json.dumps(payload,ensure_ascii=False),now(),now()))
                 c.execute("UPDATE leads SET status='criando_site',updated_at=? WHERE id=?",(now(),ref["lead_id"]))
                 c.execute("INSERT INTO history(lead_id,text,created_at) VALUES(?,?,?)",(ref["lead_id"],f"Referência escolhida: {ref['title']}. Criação do site na fila.",now()))
