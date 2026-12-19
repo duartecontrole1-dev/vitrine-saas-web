@@ -38,7 +38,7 @@ try:
     lie=call("/api/leads",{"name":"Lie Espaço de Beleza","niche":"salão/beleza","city":"Maranguape/CE","whatsapp":"5585987797042"})
     state=call("/api/state"); lie2=[l for l in state["leads"] if l["id"]==lie["id"]][0]
     assert lie2["whatsapp"]=="" and "outra pessoa" in lie2["notes"], lie2
-    lead=call("/api/leads",{"name":"Loja Teste Moda","niche":"moda","city":"Maranguape/CE","whatsapp":"5585999999999"})
+    lead=call("/api/leads",{"name":"Loja Teste Moda","niche":"moda","city":"Maranguape/CE","whatsapp":"5585999990001"})
     lid=lead["id"]
     # job comum antigo não pode passar na frente da busca de leads
     slow=call("/api/jobs",{"type":"enrich_lead","lead_id":lid,"payload":{"auto":True}})
@@ -65,7 +65,7 @@ try:
         call("/api/worker/complete",{"id":n["job"]["id"],"status":"done","result":{}},headers={"Authorization":"Bearer worker-teste"})
     refjob=call("/api/jobs",{"type":"find_references","lead_id":lid,"payload":{"niche":"moda"}})
     nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
-    call("/api/worker/complete",{"id":refjob["id"],"status":"done","result":{"references":[{"title":"Referência Moda Teste","url":"https://example.com","niche":"moda","notes":"teste"}]}},
+    call("/api/worker/complete",{"id":refjob["id"],"status":"done","result":{"references":[{"title":"Referência Moda Teste","url":"https://moda-referencia.com.br","niche":"moda","notes":"catálogo limpo e hero claro"}]}},
         headers={"Authorization":"Bearer worker-teste"})
     state=call("/api/state"); ref=[r for r in state["refs"] if r["lead_id"]==lid][0]
     chosen=call(f"/api/refs/{ref['id']}/choose",{"style":"luxuoso","pages":["inicial","catálogo","checkout"]})
@@ -117,10 +117,10 @@ try:
     assert nxt["job"]["id"]==rj["id"] and nxt["job"]["payload"]["max_references"]==5
     assert nxt["job"]["payload"]["fixed_reference"]["url"]=="https://bom-trigo-delivery.base44.app"
     assert "Nunca inventar" in nxt["job"]["payload"]["instruction"]
-    refs_in=[{"title":"","url":"","notes":""},{"title":"Sem Https","url":"http://ref0.example.com","notes":"motivo"},
-             {"title":"Ref Um","url":"https://ref1.example.com","niche":"pizzaria","notes":"hero e cardápio claros"},
-             {"title":"Ref Um Repetida","url":"https://ref1.example.com/","niche":"pizzaria","notes":"duplicada"}]+[
-             {"title":f"Ref {i}","url":f"https://ref{i}.example.com","niche":"pizzaria","notes":"estrutura boa para delivery"} for i in range(2,8)]
+    refs_in=[{"title":"","url":"","notes":""},{"title":"Sem Https","url":"http://ref0.referencia.com.br","notes":"motivo"},
+             {"title":"Ref Um","url":"https://ref1.referencia.com.br","niche":"pizzaria","notes":"hero e cardápio claros"},
+             {"title":"Ref Um Repetida","url":"https://ref1.referencia.com.br/","niche":"pizzaria","notes":"duplicada de propósito"}]+[
+             {"title":f"Ref {i}","url":f"https://ref{i}.referencia.com.br","niche":"pizzaria","notes":"estrutura boa para delivery"} for i in range(2,8)]
     done_refs=call("/api/worker/complete",{"id":rj["id"],"status":"done","result":{"references":refs_in}},headers={"Authorization":"Bearer worker-teste"})
     assert done_refs["inserted_references"]==4 and done_refs["skipped_references"]==6, done_refs
     state=call("/api/state"); pizza_refs=[r for r in state["refs"] if r["lead_id"]==pizza["id"]]
@@ -152,7 +152,7 @@ try:
     retry=call("/api/jobs",{"type":"find_references","lead_id":moda2["id"],"payload":{}})
     assert retry["id"]!=rj2["id"] and retry["status"]=="pending", retry
     nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"}); assert nxt["job"]["id"]==retry["id"]
-    call("/api/worker/complete",{"id":retry["id"],"status":"done","result":{"references":[{"title":"Moda Real Teste","url":"https://moda-real.example.com","niche":"moda","notes":"catálogo limpo"}]}},headers={"Authorization":"Bearer worker-teste"})
+    call("/api/worker/complete",{"id":retry["id"],"status":"done","result":{"references":[{"title":"Moda Real Teste","url":"https://moda-real.referencia.com.br","niche":"moda","notes":"catálogo limpo e fácil"}]}},headers={"Authorization":"Bearer worker-teste"})
     rj3=call("/api/jobs",{"type":"find_references","lead_id":moda2["id"],"payload":{}})
     nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"}); assert nxt["job"]["id"]==rj3["id"]
     import sqlite3 as _sq
@@ -187,6 +187,92 @@ try:
     try:
         opener.open(urllib.request.Request(base+"/",headers={"If-None-Match":etag}),timeout=10); raise AssertionError("ETag deveria dar 304")
     except urllib.error.HTTPError as e: assert e.code==304, e.code
-    print(f"PASS login, seed 12, cache instantâneo, dedupe, prioridade, progresso parcial, poll rápido, referências fixas/teto5/retry/destrave, WhatsApp +3 dias; criar busca {search_ms:.1f}ms")
+
+    # --- regressões teste completo 2026-12-19: validação, worker fora de ordem, QA demo ---
+    import urllib.error as _ue
+    def expect_code(path,data,code,headers=None,raw=None):
+        req=urllib.request.Request(base+path,data=raw if raw is not None else json.dumps(data).encode(),
+            headers={"Content-Type":"application/json",**(headers or {})},method="POST")
+        try:
+            with opener.open(req,timeout=10) as r: raise AssertionError(f"esperava {code} em {path}, veio {r.status}")
+        except _ue.HTTPError as e: assert e.code==code,(path,e.code,e.read())
+    expect_code("/api/jobs",None,400,raw=b"[]")
+    expect_code("/api/leads/999/history",{"text":"x"},404)
+    expect_code(f"/api/leads/{lid}/update",{"name":""},400)
+    expect_code(f"/api/leads/{lid}/update",{"instagram":"sem-arroba"},400)
+    expect_code("/api/leads",{"name":"Loja Status Inventado","status":"inventado"},400)
+    expect_code("/api/jobs",{"type":"enrich_lead","lead_id":999,"payload":{}},404)
+    expect_code("/api/refs/abc/choose",{},404)
+    drain()
+    reg=call("/api/jobs",{"type":"lead_search","payload":{"niche":"moda","city":"Fortaleza/CE","radius":"5 km","filter":"sem_site","quantity":5}})
+    expect_code("/api/worker/progress",{"id":reg["id"],"stage":"buscando","progress":20},409,headers={"Authorization":"Bearer worker-teste"})
+    expect_code("/api/worker/complete",{"id":reg["id"],"status":"done","result":{}},409,headers={"Authorization":"Bearer worker-teste"})
+    nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"}); assert nxt["job"]["id"]==reg["id"]
+    call("/api/worker/complete",{"id":reg["id"],"status":"done","result":{"leads":[]}},headers={"Authorization":"Bearer worker-teste"})
+    expect_code("/api/worker/complete",{"id":reg["id"],"status":"error","error":"mudou"},409,headers={"Authorization":"Bearer worker-teste"})
+    # QA demo: thumb letra com classe extra + preço sem confirmação reprova e projeto sai de "criando"
+    drain(); state=call("/api/state"); sap=[l for l in state["leads"] if l["name"]=="Sapore de Itália"][0]
+    bom=[r for r in state["refs"] if r["lead_id"]==sap["id"]][0]
+    ch=call(f"/api/refs/{bom['id']}/choose",{"style":"clean","pages":["inicial","sacola","checkout","painel"]})
+    nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
+    while nxt["job"] and nxt["job"]["type"]!="create_site":
+        call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{}},headers={"Authorization":"Bearer worker-teste"})
+        nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
+    bad=call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{"project_id":ch["project_id"],
+        "html":'<main>Modelo demonstrativo sacola checkout painel <div class="thumb big">P</div><p>Pizza R$ 49,90</p></main>'}},
+        headers={"Authorization":"Bearer worker-teste"})
+    assert bad["status"]=="error",bad
+    state=call("/api/state"); proj=[x for x in state["projects"] if x["id"]==ch["project_id"]][0]
+    assert proj["status"]=="erro",proj
+    # comentário HTML não aprova demo ruim; approved:"false" não aprova link
+    ch2=call(f"/api/refs/{bom['id']}/choose",{"style":"clean","pages":["inicial"]})
+    nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
+    while nxt["job"] and nxt["job"]["type"]!="create_site":
+        call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{}},headers={"Authorization":"Bearer worker-teste"})
+        nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
+    bad2=call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{"project_id":ch2["project_id"],
+        "html":"<!-- demonstrativo inicial foto ilustrativa data-price-confirmed --><main><div class='avatar'><span>P</span></div><p>R$ 10,00</p></main>"}},
+        headers={"Authorization":"Bearer worker-teste"})
+    assert bad2["status"]=="error",bad2
+    ap=call(f"/api/projects/{ch2['project_id']}/approve-share",{"approved":"false"})
+    assert ap["approved_for_share"] is False,ap
+
+    # --- criar sem referência: direto, sem esperar agente de referências ---
+    drain()
+    direta=call("/api/leads",{"name":"Loja Direta Teste","niche":"moda feminina","city":"Maranguape/CE","whatsapp":"5585999990002","products":"vestidos e conjuntos","colors":"rosa e branco","source":"teste direto"})
+    ref_pendente=call("/api/jobs",{"type":"find_references","lead_id":direta["id"],"payload":{}})
+    expect_code(f"/api/leads/{direta['id']}/create-without-reference",{"style":"inventado","pages":["inicial"]},400)
+    state=call("/api/state"); assert not [x for x in state["projects"] if x["lead_id"]==direta["id"]]
+    criada=call(f"/api/leads/{direta['id']}/create-without-reference",{"style":"luxuoso","color":"rosa","pages":["inicial","catálogo","sacola","checkout","painel"]})
+    assert criada["reference_mode"]=="none" and criada["project_id"] and criada["job_id"], criada
+    criada_dup=call(f"/api/leads/{direta['id']}/create-without-reference",{"style":"luxuoso","pages":["inicial"]})
+    assert criada_dup["deduplicated"] and criada_dup["project_id"]==criada["project_id"], criada_dup
+    state=call("/api/state")
+    proj_direto=[x for x in state["projects"] if x["id"]==criada["project_id"]][0]
+    assert proj_direto["reference_id"] is None and proj_direto["status"]=="criando", proj_direto
+    assert [l for l in state["leads"] if l["id"]==direta["id"]][0]["status"]=="criando_site"
+    ref_cancelada=[j for j in state["jobs"] if j["id"]==ref_pendente["id"]][0]
+    assert ref_cancelada["status"]=="error" and ref_cancelada["stage"]=="substituida", ref_cancelada
+    assert any("Criação direta sem referência" in h["text"] for h in state["history"] if h["lead_id"]==direta["id"])
+    nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
+    assert nxt["job"]["id"]==criada["job_id"] and nxt["job"]["type"]=="create_site", nxt
+    payload_direto=nxt["job"]["payload"]
+    assert payload_direto["reference"] is None and payload_direto["reference_mode"]=="none", payload_direto
+    assert payload_direto["lead"]["name"]=="Loja Direta Teste" and payload_direto["lead"]["products"]=="vestidos e conjuntos"
+    assert "SEM referência escolhida" in payload_direto["instruction"]
+    assert "Direção de arte própria" in payload_direto["instruction"]
+    assert "dados reais" in payload_direto["instruction"]
+    assert "extrair o design system da referência escolhida" not in payload_direto["instruction"].lower()
+    call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{"project_id":criada["project_id"],"preview_url":"https://loja-direta-teste.base44.app"}},headers={"Authorization":"Bearer worker-teste"})
+    expect409(f"/api/leads/{direta['id']}/create-without-reference",{"style":"clean","pages":["inicial"]})
+    recriada=call(f"/api/leads/{direta['id']}/create-without-reference",{"style":"clean","pages":["inicial"],"confirm_recreate":True})
+    assert recriada["project_id"]!=criada["project_id"] and recriada["reference_mode"]=="none", recriada
+    drain()
+    fechada=call("/api/leads",{"name":"Loja Fechada Direta","niche":"moda","city":"Maranguape/CE","status":"fechada"})
+    expect409(f"/api/leads/{fechada['id']}/create-without-reference",{"style":"clean","pages":["inicial"]})
+    html_direto=(ROOT/"static/index.html").read_text()
+    for trecho in ("Não escolher referência — criar direto","Criar sem referência","createWithoutRef","create-without-reference","Não espera o agente de referências","Escolher esta e criar"):
+        assert trecho in html_direto, trecho
+    print(f"PASS login, seed 12, cache instantâneo, dedupe, prioridade, progresso parcial, poll rápido, referências fixas/teto5/retry/destrave, criar sem referência, WhatsApp +3 dias; criar busca {search_ms:.1f}ms")
 finally:
     proc.terminate(); proc.wait(timeout=5)
