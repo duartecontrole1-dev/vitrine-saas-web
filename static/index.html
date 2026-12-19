@@ -1,0 +1,87 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine SaaS</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f6f4ef;color:#171717}header{position:sticky;top:0;background:#111;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-weight:900;letter-spacing:.02em}.logo span{color:#f5c518}main{max-width:1180px;margin:auto;padding:18px}.hero{background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 35px #0001}
+h1{font-size:clamp(28px,6vw,52px);line-height:1;margin:0 0 10px}h2{margin:0 0 12px}.muted{color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border:1px solid #e7e1d5;border-radius:18px;padding:16px;box-shadow:0 6px 22px #0000000d}.pill{display:inline-block;background:#fff3bf;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}
+button,.btn{background:#111;color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#eee;color:#111}
+button.whats{background:#16a34a}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:5px 0 10px;background:#fff}label{font-size:13px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow:auto;padding:14px 0}.tabs button{background:#e9e4d8;color:#111;white-space:nowrap}.tabs button.active{background:#111;color:#fff}
+.hidden{display:none}.warn{background:#fff7d6;border:1px solid #f5c518;padding:12px;border-radius:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:13px}.status{font-weight:900}
+@media(max-width:640px){main{padding:12px}.hero{padding:18px}button,.btn{width:100%;text-align:center}.tabs button{width:auto}}
+</style></head><body>
+<header><div class="logo">VITRINE <span>SAAS</span></div><button class="secondary" onclick="logout()">Sair</button></header>
+<main>
+<section id="login" class="hero hidden"><h1>Entrar na Vitrine</h1><p class="muted">Área do dono. CRM, leads, referências e criação de sites.</p>
+<label>Senha</label><input id="password" type="password" autocomplete="current-password"><button onclick="login()">Entrar</button><p id="loginErr" class="muted"></p></section>
+
+<section id="app" class="hidden">
+<div class="hero"><span class="pill">CRM + agentes</span><h1>Sua loja vendendo pelo site.</h1>
+<p class="muted">Busque lojas, escolha uma, aprove a referência e envie o modelo no WhatsApp. Quando um agente estiver aguardando worker, a tela mostra sem fingir que terminou.</p></div>
+<nav class="tabs"><button data-tab="crm" class="active" onclick="tab('crm',this)">CRM</button><button data-tab="leads" onclick="tab('leads',this)">Leads</button><button data-tab="jobs" onclick="tab('jobs',this)">Agentes</button><button data-tab="new" onclick="tab('new',this)">Nova loja</button></nav>
+
+<section id="tab-crm"><div id="leadsGrid" class="grid"></div></section>
+<section id="tab-leads" class="hidden"><div class="card"><h2>Buscar clientes</h2>
+<label>Nicho</label><input id="searchNiche" placeholder="moda, pizzaria, pet shop...">
+<label>Cidade</label><input id="searchCity" placeholder="Maranguape/CE">
+<label>Filtro</label><select id="searchFilter"><option value="sem_site">Sem site ou catálogo fraco</option><option value="todos">Todos</option></select>
+<button onclick="searchLeads()">Buscar com agente</button><p class="muted small">O job entra na fila. O worker Muse busca em fontes públicas, confere contato e devolve as lojas aqui.</p></div></section>
+<section id="tab-jobs" class="hidden"><div id="jobsGrid" class="grid"></div></section>
+<section id="tab-new" class="hidden"><div class="card"><h2>Nova loja</h2>
+<label>Nome</label><input id="newName"><label>Nicho</label><input id="newNiche"><label>Cidade</label><input id="newCity">
+<label>Instagram</label><input id="newIg" placeholder="@loja"><label>WhatsApp com DDD</label><input id="newWa" placeholder="5585...">
+<button onclick="addLead()">Salvar no CRM</button></div></section>
+<section id="detail"></section>
+</section></main>
+<script>
+let S={leads:[],jobs:[],refs:[],projects:[],history:[]};
+const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opt={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opt});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.status);return d}
+async function boot(){const me=await api('/api/me');$('login').classList.toggle('hidden',me.authenticated);$('app').classList.toggle('hidden',!me.authenticated);if(me.authenticated)load()}
+async function login(){try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('password').value})});boot()}catch(e){$('loginErr').textContent=e.message}}
+async function logout(){await api('/api/logout',{method:'POST',body:'{}'});boot()}
+function tab(name,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');['crm','leads','jobs','new'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==name))}
+async function load(){S=await api('/api/state');render()}
+function statusLabel(s){return {nova:'Nova',abordada:'Abordada',demo_pronto:'Demo pronto',demo_enviado:'Demo enviado',criando_site:'Criando site',fechada:'Fechada',perdida:'Perdida'}[s]||s}
+function render(){
+ $('leadsGrid').innerHTML=S.leads.map(l=>`<article class="card"><span class="pill">${esc(statusLabel(l.status))}</span><h3>${esc(l.name)}</h3>
+ <p class="muted">${esc(l.niche)} · ${esc(l.city)}<br>${esc(l.instagram||'Instagram a confirmar')}</p>
+ <p class="small">${esc(l.notes||'')}</p><p class="small"><b>Próximo toque:</b> ${esc(l.next_touch||'—')}</p>
+ <button onclick="detail(${l.id})">Abrir ficha</button></article>`).join('');
+ $('jobsGrid').innerHTML=S.jobs.length?S.jobs.map(j=>`<article class="card"><span class="pill">${esc(j.status)}</span><h3>${esc(j.type)}</h3>
+ <p class="muted small">${j.status==='pending'?'Aguardando worker Muse pegar o job.':j.status==='processing'?'Worker trabalhando agora.':j.status==='done'?'Concluído e aplicado no SaaS.':'Erro: '+esc(j.error)}</p></article>`).join(''):'<div class="card">Nenhum job ainda.</div>';
+}
+function detail(id){
+ const l=S.leads.find(x=>x.id===id), refs=S.refs.filter(r=>r.lead_id===id), projects=S.projects.filter(p=>p.lead_id===id), hist=S.history.filter(h=>h.lead_id===id);
+ const project=projects[0], link=project?.preview_url||'';
+ const msg=`Boa tarde! Aqui é da Vitrine Digital. Preparei um modelo demonstrativo de site para a ${l.name}, sem compromisso e sem custo para ver. ${link?'Olha como ficaria: '+link:'Posso te enviar o modelo para você ver como ficaria?'}`;
+ const wa=l.whatsapp?`https://wa.me/${String(l.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`:'';
+ $('detail').innerHTML=`<div class="card" style="margin-top:16px"><span class="pill">${esc(statusLabel(l.status))}</span><h2>${esc(l.name)}</h2>
+ <div class="warn"><b>Confira o WhatsApp antes de enviar.</b> Número errado já queimou abordagem antes.</div>
+ <p><b>Nicho/cidade:</b> ${esc(l.niche)} · ${esc(l.city)}<br><b>Instagram:</b> ${esc(l.instagram||'a confirmar')}<br>
+ <b>WhatsApp:</b> ${esc(l.whatsapp||'a confirmar')}<br><b>Endereço:</b> ${esc(l.address||'a confirmar')}<br>
+ <b>Horário:</b> ${esc(l.hours||'a confirmar')}<br><b>Avaliação:</b> ${esc(l.rating||'a confirmar')}<br>
+ <b>Produtos:</b> ${esc(l.products||'a levantar')}<br><b>Cores:</b> ${esc(l.colors||'a levantar')}<br><b>Site atual:</b> ${esc(l.website||'sem site aparente')}</p>
+ <div class="row"><button onclick="job('enrich_lead',${id},{})">Levantar tudo da loja</button>
+ <button onclick="job('find_references',${id},{niche:'${esc(l.niche)}'})">Pesquisar até 5 referências</button></div>
+ <h3>Referências</h3>${refs.length?refs.map(r=>`<div class="card"><b>${esc(r.title)}</b><p class="muted small">${esc(r.notes)}</p>
+ ${r.url?`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>`:''}
+ <button onclick="chooseRef(${r.id})">Escolher esta e criar</button></div>`).join(''):'<p class="muted">Nenhuma referência ainda. Peça a pesquisa do agente.</p>'}
+ <h3>Site criado</h3>${project?`<p class="status">${esc(project.status)}</p>
+ ${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a></p>`:'<p class="muted">Aguardando worker devolver o link de prévia.</p>'}
+ <label>Plano B: colar link Base44</label><input id="previewUrl" placeholder="https://loja.base44.app">
+ <div class="row"><button class="secondary" onclick="savePreview(${project.id})">Salvar link</button>
+ ${project.has_html?`<a class="btn secondary" href="/api/projects/${project.id}/download">Baixar HTML</a>`:''}</div>`:'<p class="muted">Escolha uma referência para criar.</p>'}
+ <h3>Enviar para a loja</h3><textarea rows="4" readonly>${esc(msg)}</textarea>
+ ${wa?`<a class="btn whats" target="_blank" rel="noopener" href="${wa}" onclick="markSent(${id})">Enviar para o WhatsApp da loja</a>`:'<p class="muted">WhatsApp não confirmado nesta ficha.</p>'}
+ <h3>Histórico</h3>${hist.map(h=>`<p class="small">• ${esc(h.text)}</p>`).join('')||'<p class="muted">Sem histórico.</p>'}
+ </div>`;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+async function job(type,lead_id,payload){await api('/api/jobs',{method:'POST',body:JSON.stringify({type,lead_id,payload})});await load();alert('Job criado. Aguardando worker Muse.');detail(lead_id)}
+async function searchLeads(){await api('/api/jobs',{method:'POST',body:JSON.stringify({type:'lead_search',payload:{niche:$('searchNiche').value,city:$('searchCity').value,filter:$('searchFilter').value}})});await load();alert('Busca na fila do agente.')}
+async function addLead(){await api('/api/leads',{method:'POST',body:JSON.stringify({name:$('newName').value,niche:$('newNiche').value,city:$('newCity').value,instagram:$('newIg').value,whatsapp:$('newWa').value,status:'nova'})});await load();alert('Loja salva no CRM.')}
+async function chooseRef(id){const d=await api(`/api/refs/${id}/choose`,{method:'POST',body:'{}'});await load();alert('Criação do site entrou na fila do agente.')}
+async function savePreview(id){await api(`/api/projects/${id}/preview`,{method:'POST',body:JSON.stringify({preview_url:$('previewUrl').value})});await load();alert('Link salvo.')}
+async function markSent(id){await api(`/api/leads/${id}/whatsapp-sent`,{method:'POST',body:'{}'});setTimeout(load,500)}
+boot();setInterval(()=>{if(!$('app').classList.contains('hidden'))load().catch(()=>{})},8000);
+</script></body></html>
