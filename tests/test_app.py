@@ -31,9 +31,11 @@ try:
     call("/api/worker/complete",{"id":refjob["id"],"status":"done","result":{"references":[{"title":"Referência Moda Teste","url":"https://example.com","niche":"moda","notes":"teste"}]}},
         headers={"Authorization":"Bearer worker-teste"})
     state=call("/api/state"); ref=[r for r in state["refs"] if r["lead_id"]==lid][0]
-    chosen=call(f"/api/refs/{ref['id']}/choose",{})
+    chosen=call(f"/api/refs/{ref['id']}/choose",{"style":"luxuoso","pages":["inicial","catálogo","checkout"]})
     nxt=call("/api/worker/next",headers={"Authorization":"Bearer worker-teste"})
     assert nxt["job"]["type"]=="create_site"
+    assert nxt["job"]["payload"]["style"]=="luxuoso"
+    assert nxt["job"]["payload"]["pages"]==["inicial","catálogo","checkout"]
     call("/api/worker/complete",{"id":nxt["job"]["id"],"status":"done","result":{"project_id":chosen["project_id"],"preview_url":"https://loja-teste.base44.app","html":"<html>demo</html>"}},
         headers={"Authorization":"Bearer worker-teste"})
     sent=call(f"/api/leads/{lid}/whatsapp-sent",{}); assert sent["next_touch"]
